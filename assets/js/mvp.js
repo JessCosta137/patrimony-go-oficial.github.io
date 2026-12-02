@@ -109,7 +109,21 @@ function finishVisit(i){
 function startRoute(i){ rIdx=i; if(!realGPS||demoMode){ const f=R[i].items[0]; me={lat:f.lat+0.0013,lon:f.lon-0.0011}; } go('explorar'); say(`Roteiro ${R[i].nome}. Siga o radar até a primeira parada.`); }
 
 /* ---------- radar ---------- */
-const SC = 0.55; // px por metro → 360px ≈ 650 m
+/* zoom do radar: px por metro. 0.55 → o radar mostra ≈ 650 m. Botões +/−, rodinha do mouse e pinça. */
+const NIVEIS_ZOOM=[0.14,0.22,0.35,0.55,0.85,1.3];
+let SC = NIVEIS_ZOOM.includes(store('radarZoom'))?store('radarZoom'):0.55;
+function zoomRadar(d){
+  const i=Math.max(0,Math.min(NIVEIS_ZOOM.length-1,NIVEIS_ZOOM.indexOf(SC)+d)); if(NIVEIS_ZOOM[i]===SC) return;
+  SC=NIVEIS_ZOOM[i]; store('radarZoom',SC); tick();
+  const alc=Math.round(360/SC); $('#zoomInfo').textContent=alc>=1000?`≈ ${(alc/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})} km`:`≈ ${alc} m`;
+}
+(function(){ const r=document.querySelector('.radar'); if(!r) return;
+  let ult=0; r.addEventListener('wheel',e=>{ e.preventDefault(); const t=Date.now(); if(t-ult<180) return; ult=t; zoomRadar(e.deltaY<0?1:-1); },{passive:false});
+  let base=0; const dd=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  r.addEventListener('touchstart',e=>{ if(e.touches.length===2) base=dd(e.touches); },{passive:true});
+  r.addEventListener('touchmove',e=>{ if(e.touches.length!==2||!base) return; e.preventDefault(); const q=dd(e.touches)/base; if(q>1.3){ zoomRadar(1); base=dd(e.touches); } else if(q<0.77){ zoomRadar(-1); base=dd(e.touches); } },{passive:false});
+  r.addEventListener('touchend',()=>{ base=0; });
+})();
 function toRad(p){ const dx=(p.lon-me.lon)*111320*Math.cos(me.lat*Math.PI/180), dy=(p.lat-me.lat)*110540; return [180+dx*SC,180-dy*SC]; }
 let lastIn=new Set();
 function tick(){

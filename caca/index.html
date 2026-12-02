@@ -67,6 +67,11 @@ h2{font:800 26px/1.15 var(--h);color:var(--roxo2);margin:12px 0 2px}
 .final{text-align:center}
 .final .trophy{font-size:64px;margin:6px 0}
 .final h2{color:var(--mag)}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.galeria figure{position:relative;margin:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block}
+.galeria figcaption{position:absolute;left:4px;bottom:4px;background:rgba(74,20,140,.85);color:#fff;font:800 10px var(--h);border-radius:99px;padding:2px 7px}
+.album img{display:block;width:100%;border-radius:12px;margin-top:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 2.6s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -160,11 +165,19 @@ function nextDica(k,n){
 }
 /* Fotos da caça: ficam só na memória do celular enquanto a página está aberta. Nada é enviado. */
 const fotos={};
+/* Banco local do navegador (IndexedDB): as fotos ficam guardadas SÓ neste celular, para a galeria final.
+   Nada é enviado para servidor. O visitante pode apagar tudo na tela final. */
+const FDB={ abrir(){ return new Promise((ok,erro)=>{ const r=indexedDB.open('pgo-caca-fotos',1); r.onupgradeneeded=()=>r.result.createObjectStore('fotos'); r.onsuccess=()=>ok(r.result); r.onerror=()=>erro(r.error); }); },
+  async op(modo,fn){ const db=await this.abrir(); return new Promise((ok,erro)=>{ const tx=db.transaction('fotos',modo), st=tx.objectStore('fotos'); const r=fn(st); tx.oncomplete=()=>ok(r&&r.result); tx.onerror=()=>erro(tx.error); }); },
+  salvar(ch,blob){ return this.op('readwrite',st=>st.put(blob,ch)).catch(()=>{}); },
+  apagar(ch){ return this.op('readwrite',st=>st.delete(ch)).catch(()=>{}); },
+  async todas(){ try{ const db=await this.abrir(); return await new Promise(ok=>{ const out={}, st=db.transaction('fotos').objectStore('fotos'); st.openCursor().onsuccess=e=>{ const c=e.target.result; if(c){ out[c.key]=c.value; c.continue(); } else ok(out); }; }); }catch(e){ return {}; } } };
+async function carregarFotos(){ const t=await FDB.todas(); Object.entries(t).forEach(([ch,b])=>{ fotos[ch]={file:b,url:URL.createObjectURL(b)}; }); }
 function pedirFoto(k,n,camera){
   const i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(camera) i.setAttribute('capture','environment');
   i.onchange=()=>{ const f=i.files&&i.files[0]; if(!f) return;
     if(fotos[k+n]) URL.revokeObjectURL(fotos[k+n].url);
-    fotos[k+n]={file:f,url:URL.createObjectURL(f)};
+    fotos[k+n]={file:f,url:URL.createObjectURL(f)}; FDB.salvar(k+n,f);
     const d=store(k)||[]; if(!d.includes(n)){ d.push(n); store(k,d); }
     const y=window.scrollY; pista(k,n); window.scrollTo(0,y); say('Foto registrada! Missão concluída.'); };
   i.click();
@@ -180,18 +193,72 @@ function markDone(k,n){ const d=store(k)||[]; const i=d.indexOf(n); if(i<0) d.pu
 
 function final(k){
   const tr=T[k], done=(store(k)||[]).length, total=tr.pistas.length;
+  const minhas=tr.pistas.map((_,i)=>[i+1,fotos[k+(i+1)]]).filter(x=>x[1]);
   $('#view').innerHTML=header(tr)+trail(tr,'final')+`<main><div class="card final">
     <div class="badge" style="margin:0 auto"><span aria-hidden="true">❓</span>ÚLTIMA MISSÃO!</div>
     <div class="trophy" aria-hidden="true">🏆</div>
     <h2>Quase lá!</h2>
     <p class="desc">${esc(tr.final)}</p>
-    <div class="blk"><h3>📷 Suas missões de foto</h3><p><b>${done}</b> de ${total} pistas concluídas.</p></div>
+    <div class="blk" style="text-align:left"><h3>📷 Suas missões de foto</h3><p><b>${done}</b> de ${total} pistas concluídas.</p>
+      ${minhas.length?`<p style="font-size:14px">Cada pessoa enxerga o patrimônio de um jeito. Esta é a sua visão:</p>
+      <div class="galeria">${minhas.map(([n,f])=>`<figure><img src="${f.url}" alt="Sua foto da pista ${n}"><figcaption>Pista ${n}</figcaption></figure>`).join('')}</div>
+      <button class="btn p" onclick="montarAlbum('${k}')">🖼️ Montar meu álbum PatrimonyGO</button>
+      <div class="album" id="album"></div>
+      <div class="row"><button class="btn s" onclick="compartilharTodas('${k}')">📤 Enviar as ${minhas.length} fotos</button><button class="btn s" id="btnApagar" onclick="apagarFotos('${k}')">🗑️ Apagar</button></div>
+      <p class="note" style="font-size:12px;color:var(--muted);margin-top:8px">As fotos ficam guardadas só neste celular. Nada é enviado ao PatrimonyGO.</p>`
+      :`<p style="font-size:14px">Use “📷 Tirar foto” nas pistas e suas fotos aparecem aqui, num álbum para salvar e compartilhar.</p>`}
+    </div>
     <div class="fica" style="background:linear-gradient(135deg,var(--mag),var(--roxo))"><div class="bulb" aria-hidden="true">🗝️</div><div><b>Complete esta etapa</b><span>e conclua o Caça ao Tesouro ${esc(tr.titulo)}!</span></div></div>
   </div>
   <a class="btn p" href="../totem/">📸 Criar minha lembrança do século XVIII</a>
   <div class="row"><button class="btn s" onclick="go('${k}',${total})">← Voltar</button><button class="btn s" onclick="go('')">Outras trilhas</button></div>
   </main>`;
   window.scrollTo(0,0); confetti(); readCurrent();
+}
+/* ---------- álbum: junta as fotos numa imagem com a moldura PatrimonyGO ---------- */
+function fotosDa(k){ return T[k].pistas.map((_,i)=>[i+1,fotos[k+(i+1)]]).filter(x=>x[1]); }
+function carregarImg(url){ return new Promise((ok,erro)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=erro; im.src=url; }); }
+let albumBlob=null;
+async function montarAlbum(k){
+  const lista=fotosDa(k).slice(0,9); if(!lista.length) return;
+  const W=1080,H=1350,cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
+  const gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#d81b60'); gr.addColorStop(1,'#4a148c'); g.fillStyle=gr; g.fillRect(0,0,W,H);
+  g.fillStyle='#fff'; g.textAlign='center';
+  g.font="800 34px Montserrat, 'Segoe UI', sans-serif"; g.fillText('PATRIMONYGO · CAÇA AO TESOURO',W/2,92);
+  g.font="900 76px Montserrat, 'Segoe UI', sans-serif"; g.fillText(T[k].titulo.toUpperCase(),W/2,180);
+  const cols=lista.length<=4?2:3, rows=Math.ceil(lista.length/cols), pad=40, gap=18, top=230, bottom=170;
+  const cw=(W-pad*2-gap*(cols-1))/cols, ch=Math.min(cw,(H-top-bottom-gap*(rows-1))/rows);
+  const offY=top+((H-top-bottom)-(rows*ch+gap*(rows-1)))/2;
+  for(let i=0;i<lista.length;i++){
+    const im=await carregarImg(lista[i][1].url), c=i%cols, r=Math.floor(i/cols);
+    const naLinha=Math.min(cols,lista.length-r*cols), offX=pad+((W-pad*2)-(naLinha*cw+gap*(naLinha-1)))/2;
+    const x=offX+c*(cw+gap), y=offY+r*(ch+gap);
+    g.save(); g.fillStyle='#fff'; g.beginPath(); g.roundRect(x-6,y-6,cw+12,ch+12,22); g.fill();
+    g.beginPath(); g.roundRect(x,y,cw,ch,16); g.clip();
+    const s=Math.max(cw/im.width,ch/im.height), iw=im.width*s, ih=im.height*s; g.drawImage(im,x+(cw-iw)/2,y+(ch-ih)/2,iw,ih); g.restore();
+    g.fillStyle='rgba(74,20,140,.88)'; g.beginPath(); g.roundRect(x+12,y+ch-52,128,40,20); g.fill();
+    g.fillStyle='#fff'; g.font="800 22px Montserrat, sans-serif"; g.fillText('PISTA '+lista[i][0],x+76,y+ch-24);
+  }
+  g.fillStyle='#fff'; g.font="700 32px Montserrat, 'Segoe UI', sans-serif"; g.fillText('Minha visão do patrimônio',W/2,H-100);
+  g.globalAlpha=.85; g.font="600 24px Montserrat, 'Segoe UI', sans-serif"; g.fillText('patrimony-go-oficial.github.io',W/2,H-58); g.globalAlpha=1;
+  albumBlob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9));
+  const url=URL.createObjectURL(albumBlob);
+  $('#album').innerHTML=`<img src="${url}" alt="Seu álbum com ${lista.length} fotos"><button class="btn p" onclick="salvarAlbum('${k}')">💾 Salvar / compartilhar álbum</button>`;
+  say('Álbum pronto! Toque em salvar ou compartilhar.');
+}
+async function compartilharArquivos(arqs,urls){
+  try{ if(navigator.canShare&&navigator.canShare({files:arqs})){ await navigator.share({files:arqs,title:'PatrimonyGO · Caça ao Tesouro'}); return; } }catch(e){ if(e.name==='AbortError') return; }
+  arqs.forEach((f,i)=>{ const a=document.createElement('a'); a.href=urls[i]; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); });
+}
+function salvarAlbum(k){ if(!albumBlob) return; compartilharArquivos([new File([albumBlob],`patrimonygo-album-${k}.jpg`,{type:'image/jpeg'})],[URL.createObjectURL(albumBlob)]); }
+function compartilharTodas(k){ const l=fotosDa(k); compartilharArquivos(l.map(([n,f])=>new File([f.file],`patrimonygo-${k}-pista${n}.jpg`,{type:f.file.type||'image/jpeg'})),l.map(([n,f])=>f.url)); }
+let apagarArmado=false;
+async function apagarFotos(k){
+  const b=$('#btnApagar');
+  if(!apagarArmado){ apagarArmado=true; b.textContent='Toque de novo para apagar'; setTimeout(()=>{ apagarArmado=false; if($('#btnApagar')) $('#btnApagar').textContent='🗑️ Apagar'; },4000); return; }
+  apagarArmado=false;
+  for(const [n] of fotosDa(k)){ URL.revokeObjectURL(fotos[k+n].url); delete fotos[k+n]; await FDB.apagar(k+n); }
+  albumBlob=null; final(k); say('Fotos apagadas deste celular.');
 }
 function confetti(){ const c=document.createElement('div'); c.className='confetti'; const cols=['#d81b60','#f06292','#4a148c','#ffd54f'];
   for(let i=0;i<40;i++){ const e=document.createElement('i'); e.style.left=Math.random()*100+'vw'; e.style.background=cols[i%4]; e.style.animationDelay=Math.random()*.8+'s'; c.appendChild(e);} document.body.appendChild(c); setTimeout(()=>c.remove(),3600); }
@@ -202,7 +269,7 @@ function readCurrent(){ const {t,p}=parse(); if(!voz) return; if(!t) return say(
 
 function render(){ const {t,p}=parse(); if(!t) return home(); T[t].key=t; if(p==='final') return final(t); if(p<1||p>T[t].pistas.length) return go(t,1); pista(t,p); }
 
-fetch('trilhas.json').then(r=>r.json()).then(d=>{T=d; render();}).catch(()=>{$('#view').innerHTML='<main><p style="padding:20px">Não foi possível carregar as pistas. Verifique a conexão e recarregue a página.</p></main>';});
+Promise.all([fetch('trilhas.json').then(r=>r.json()), carregarFotos()]).then(([d])=>{T=d; render();}).catch(()=>{$('#view').innerHTML='<main><p style="padding:20px">Não foi possível carregar as pistas. Verifique a conexão e recarregue a página.</p></main>';});
 </script>
 </body>
 </html>
