@@ -66,8 +66,8 @@ p.l{opacity:.85;line-height:1.55;margin-top:8px}
       <h1>Viaje ao <b>século XVIII</b></h1>
       <p class="l">Você chegou ao fim do circuito! Escolha um personagem, encaixe seu rosto na pintura e leve uma lembrança da época neoclássica.</p>
       <div class="tabs" role="tablist" aria-label="Estilo">
-        <button role="tab" data-e="real" onclick="setStyle('real')">🖼️ Pintura real</button>
         <button role="tab" data-e="ilus" onclick="setStyle('ilus')">✏️ Ilustrado</button>
+        <button role="tab" data-e="real" onclick="setStyle('real')">🖼️ Pintura de época</button>
       </div>
       <div class="pick" id="pick" role="radiogroup" aria-label="Escolha o personagem"></div>
       <p class="cred" id="credPick"></p>
@@ -115,14 +115,14 @@ p.l{opacity:.85;line-height:1.55;margin-top:8px}
 const CONFIG = {
   handle: '',                 // perfis para marcar, ex.: '@patrimonygo @cidaderevelada' (confirmar com a Comunicação)
   logoParceiro: '',           // ex.: '../assets/logos/cidade-revelada.png' (enviar pela Tânia)
-  mostrarPinturas: false,     // true para exibir o estilo "Pintura real" (só com imagens em alta resolução e licença)
+  mostrarPinturas: true,      // true para exibir o estilo "Pintura real" (só com imagens em alta resolução e licença)
   estiloInicial: 'ilus'       // 'ilus' (ilustrado) ou 'real'
 };
 const ARTS = [
   {estilo:'real', nome:'Dama · Vigée Le Brun', src:'../assets/totem/pintura-dama-teste.png', hole:{"cx": 540, "cy": 462, "rx": 115, "ry": 152}, filtro:true,
-   credito:'Retrato atribuído a Élisabeth Vigée Le Brun, 1782. Domínio público.', teste:true},
+   credito:'Retrato atribuído a Élisabeth Vigée Le Brun, 1782. Domínio público.', teste:false},
   {estilo:'real', nome:'Cavalheiro · estilo Batoni', src:'../assets/totem/pintura-cavalheiro-teste.png', hole:{"cx": 540, "cy": 370, "rx": 135, "ry": 167}, filtro:true,
-   credito:'Retrato no estilo de Pompeo Batoni, séc. XVIII. Domínio público.', teste:true},
+   credito:'Retrato no estilo de Pompeo Batoni, séc. XVIII. Domínio público.', teste:false},
   {estilo:'ilus', nome:'Personagem 1', src:'../assets/totem/personagem1.svg', hole:{cx:540,cy:470,rx:128,ry:165}, credito:'Ilustração provisória PatrimonyGO.'},
   {estilo:'ilus', nome:'Personagem 2', src:'../assets/totem/personagem2.svg', hole:{cx:540,cy:470,rx:128,ry:165}, credito:'Ilustração provisória PatrimonyGO.'}
 ];
