@@ -1,5 +1,7 @@
 # Runbook · Publicação do Totem e QR Code
 
+**Link do QR Code:** https://patrimony-go-oficial.github.io/totem/ (arquivos `docs/qr-totem.png` e `docs/qr-totem.svg`)
+
 **Objetivo:** ter um link estável para o QR Code da exposição (04/12/2026 a março/2027).
 
 ## 1. Publicar (GitHub Pages)

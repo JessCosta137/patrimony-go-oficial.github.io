@@ -4,8 +4,8 @@ Guia gamificado de patrimônios históricos (Santos e Belo Horizonte) com a expe
 
 | Página | Link publicado | O que é |
 |---|---|---|
-| App (MVP) | `https://ORGANIZACAO.github.io/REPOSITORIO/` | Mapa, radar, roteiros, check-in, quiz, álbum, acessibilidade |
-| **Totem (QR Code da exposição)** | `https://ORGANIZACAO.github.io/REPOSITORIO/totem/` | Escolher personagem, encaixar o rosto, salvar e compartilhar |
+| App (MVP) | https://patrimony-go-oficial.github.io/ | Mapa, radar, roteiros, check-in, quiz, álbum, acessibilidade |
+| **Totem (QR Code da exposição)** | **https://patrimony-go-oficial.github.io/totem/** | Escolher personagem, encaixar o rosto, salvar e compartilhar |
 
 > ⚠️ **O link do totem está impresso nos QR Codes da exposição (dez/2026 a mar/2027).**
 > Não renomeie o repositório, não troque de organização e não desligue o GitHub Pages sem combinar com a equipe.
@@ -26,7 +26,7 @@ assets/img/postais/        Cartões-postais antigos
 totem/index.html           Totem da exposição (CONFIG no topo do script)
 assets/totem/              Artes dos personagens
 assets/logos/              Logos (PatrimonyGO, Cidade Revelada)
-docs/                      Runbook de publicação e registro de decisões
+docs/                      Runbook, decisões e QR Code do totem (qr-totem.png / .svg)
 ```
 
 ## Configurar o totem para a exposição
