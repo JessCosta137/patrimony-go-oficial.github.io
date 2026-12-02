@@ -26,7 +26,7 @@ Versão interativa das pistas que antes eram apresentadas em vídeo. Há duas tr
 - **Neocolonial** (Escola Estadual Pedro II): 7 pistas e a última missão.
 - **Modernista**: Edifício Niemeyer, Museu de Arte da Pampulha, Palácio Capanema e Edifício JK, mais a última missão.
 
-Em cada pista, a pessoa lê o que observar e o comando da foto, marca a missão como concluída e, na trilha Modernista, revela as dicas uma a uma para descobrir o próximo edifício. Os botões **Ouvir** e **A+** leem a pista em voz alta e aumentam a letra. A última missão leva à experiência de lembrança.
+Em cada pista, a pessoa lê o que observar e o comando da foto, tira a foto pelo próprio app (câmera ou galeria), o que conclui a missão, e, na trilha Modernista, revela as dicas uma a uma para descobrir o próximo edifício. Os botões **Ouvir** e **A+** leem a pista em voz alta e aumentam a letra. Na última missão, as fotos aparecem numa galeria e podem virar um **álbum PatrimonyGO** (imagem 1080×1350 para salvar ou compartilhar). A última missão também leva à experiência de lembrança.
 
 Cada pista tem um endereço próprio, para uso com QR Codes espalhados pelo espaço: `caca/#neocolonial-3`, `caca/#modernista-final`. O conteúdo fica em `caca/trilhas.json`.
 
@@ -38,18 +38,38 @@ A pessoa escolhe um personagem, ilustrado ou pintura de época, usa uma foto da 
 
 Sua foto fica no seu dispositivo, sem envio para IA ou armazenamento no PatrimonyGO. Você escolhe se deseja salvar ou compartilhar sua lembrança. Qualquer mudança que passe a enviar ou guardar fotos precisa de consentimento (LGPD) antes de ir para o ar.
 
+## Stack
+
+| Camada | Tecnologia | Por quê |
+| --- | --- | --- |
+| Código | HTML, CSS e JavaScript puro (sem framework e sem etapa de build) | Qualquer dev abre e entende; publica sem compilar |
+| Dados | JSON em `data/` e `caca/trilhas.json` | Conteúdo editável sem mexer na lógica |
+| Mapa | [MapLibre GL](https://maplibre.org/) 4.7.1 (cópia local em `assets/vendor/maplibre/`) + [OpenFreeMap](https://openfreemap.org/) (dados OpenStreetMap) | Gratuito, sem chave de API; trocar de provedor é uma linha em `assets/js/mapa.js` |
+| Como chegar | Link para Google Maps / Apple Mapas | Sem API paga; usa o app de mapas do celular |
+| Recursos do celular | Geolocalização, câmera/galeria, Canvas, Web Share, leitura em voz (speechSynthesis) | Nativos do navegador, sem instalar app |
+| Armazenamento | `localStorage` (progresso) e IndexedDB (fotos da Caça) **no próprio celular** | Nada vai para servidor: sem custo e sem risco de LGPD com fotos |
+| Hospedagem | GitHub Pages, publicado por GitHub Actions (`.github/workflows/pages.yml`) | Gratuito; publica sozinho a cada merge na `main` |
+| Versionamento | GitHub, organização `PATRIMONY-GO-oficial` | Histórico, autoria, revisão por Pull Request e volta de versão |
+
+Se o mapa real não carregar (sem internet ou navegador sem WebGL), o app volta automaticamente para o mapa ilustrativo.
+
+**Fora da stack atual (não aprovado):** login, galeria coletiva e envio de fotos exigiriam backend, consentimento de uso de imagem e moderação, e só entram com validação da coordenação.
+
+Divisão de áreas da equipe, regras de segurança do GitHub e como voltar uma versão: [docs/stack-e-equipe.md](docs/stack-e-equipe.md).
+
 ## Arquivos
 
 | Arquivo ou pasta | Finalidade |
 | --- | --- |
 | `index.html` e `assets/js/mvp.js` | App (MVP) |
+| `assets/js/mapa.js` e `assets/vendor/maplibre/` | Mapa real (aba Mapa e fundo do radar) |
 | `data/patrimonios.json` | Patrimônios: textos, coordenadas, horários (a equipe de Arquitetura pode revisar aqui) |
 | `data/roteiros.json` | Roteiros e paradas |
 | `caca/` | Caça ao Tesouro (`index.html` e `trilhas.json`) |
 | `totem/index.html` | Experiência de lembrança fotográfica |
 | `assets/img/`, `assets/totem/`, `assets/logos/` | Fotos dos patrimônios, artes dos personagens e logos |
 | `docs/qrcodes/` | QR Codes do totem, das trilhas e de cada pista (`LINKS.txt` lista todos) |
-| `docs/` | Runbook de publicação e registro de decisões |
+| `docs/` | Runbook de publicação, registro de decisões e stack/equipe |
 
 Para testar no computador, use um servidor local (`npx serve .` ou a extensão Live Server do VS Code). Abrir o `index.html` com duplo clique não carrega os dados. A publicação usa HTTPS no GitHub Pages.
 
