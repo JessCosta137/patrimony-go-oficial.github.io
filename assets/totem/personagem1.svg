@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <title>Personagem 1 — Dama do século XVIII (ilustração provisória)</title>
+  <mask id="buraco"><rect width="1080" height="1350" fill="#fff"/><ellipse cx="540" cy="470" rx="128" ry="165" fill="#000"/></mask>
+  <g mask="url(#buraco)">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c6d8"/><stop offset=".55" stop-color="#e8dcc4"/><stop offset="1" stop-color="#d9c8a3"/></linearGradient>
+    <linearGradient id="pedra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e1cf"/><stop offset=".5" stop-color="#f7f1e3"/><stop offset="1" stop-color="#d8cdb6"/></linearGradient>
+    <radialGradient id="vinheta" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2b1a10" stop-opacity=".45"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#ceu)"/>
+  <g opacity=".85">
+    <ellipse cx="160" cy="520" rx="210" ry="260" fill="#6f8a55"/>
+    <ellipse cx="90" cy="380" rx="150" ry="170" fill="#7e9a62"/>
+    <ellipse cx="250" cy="430" rx="120" ry="150" fill="#5f7a48"/>
+    <rect x="150" y="640" width="26" height="260" fill="#5a4630"/>
+  </g>
+  <g transform="translate(700,250)">
+    <polygon points="0,90 190,10 380,90" fill="url(#pedra)" stroke="#b9ab8e" stroke-width="4"/>
+    <rect x="0" y="90" width="380" height="34" fill="#efe7d6" stroke="#b9ab8e" stroke-width="3"/>
+    <rect x="18" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="10" y="124" width="52" height="16" fill="#e4dac4"/><rect x="10" y="570" width="52" height="16" fill="#e4dac4"/><rect x="88" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="80" y="124" width="52" height="16" fill="#e4dac4"/><rect x="80" y="570" width="52" height="16" fill="#e4dac4"/><rect x="158" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="150" y="124" width="52" height="16" fill="#e4dac4"/><rect x="150" y="570" width="52" height="16" fill="#e4dac4"/><rect x="228" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="220" y="124" width="52" height="16" fill="#e4dac4"/><rect x="220" y="570" width="52" height="16" fill="#e4dac4"/><rect x="298" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="290" y="124" width="52" height="16" fill="#e4dac4"/><rect x="290" y="570" width="52" height="16" fill="#e4dac4"/><rect x="368" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="360" y="124" width="52" height="16" fill="#e4dac4"/><rect x="360" y="570" width="52" height="16" fill="#e4dac4"/>
+    <rect x="-20" y="586" width="420" height="40" fill="#e1d6bf" stroke="#b9ab8e" stroke-width="3"/>
+  </g>
+  <rect x="0" y="1060" width="1080" height="290" fill="#cdb98f"/>
+  <path d="M0 1060 L1080 1060" stroke="#b39f74" stroke-width="6"/>
+  <!-- saia com anquinhas -->
+  <path d="M250 1350 C230 1150 300 980 400 900 L680 900 C780 980 850 1150 830 1350Z" fill="#c9a24a"/>
+  <path d="M330 1350 C330 1170 380 1000 450 920 L630 920 C700 1000 750 1170 750 1350Z" fill="#e3c27a"/>
+  <path d="M470 930 C460 1080 450 1220 445 1350 M540 930 L540 1350 M610 930 C620 1080 630 1220 635 1350" stroke="#b58a34" stroke-width="5" fill="none" opacity=".6"/>
+  <path d="M300 1150 C420 1190 660 1190 780 1150" stroke="#fff6dc" stroke-width="14" fill="none" opacity=".8"/>
+  <!-- corpete -->
+  <path d="M420 690 C440 800 470 880 540 950 C610 880 640 800 660 690 C620 670 460 670 420 690Z" fill="#d8b25c" stroke="#a97e2c" stroke-width="5"/>
+  <path d="M510 735 q30 -18 60 0 q-30 18 -60 0Z" fill="#8d5a2b"/><circle cx="540" cy="735" r="7" fill="#f3d58a"/><path d="M510 783 q30 -18 60 0 q-30 18 -60 0Z" fill="#8d5a2b"/><circle cx="540" cy="783" r="7" fill="#f3d58a"/><path d="M510 831 q30 -18 60 0 q-30 18 -60 0Z" fill="#8d5a2b"/><circle cx="540" cy="831" r="7" fill="#f3d58a"/><path d="M510 879 q30 -18 60 0 q-30 18 -60 0Z" fill="#8d5a2b"/><circle cx="540" cy="879" r="7" fill="#f3d58a"/>
+  <!-- mangas com renda -->
+  <path d="M420 690 C350 700 300 760 290 860 C330 880 380 870 410 840 C420 790 430 740 440 700Z" fill="#e3c27a" stroke="#a97e2c" stroke-width="4"/>
+  <path d="M660 690 C730 700 780 760 790 860 C750 880 700 870 670 840 C660 790 650 740 640 700Z" fill="#e3c27a" stroke="#a97e2c" stroke-width="4"/>
+  <path d="M285 860 q20 40 0 70 q30 -10 45 20 q15 -30 45 -15 q-5 -35 30 -45" fill="#fffaf0" stroke="#d9cdb4" stroke-width="3"/>
+  <path d="M795 860 q-20 40 0 70 q-30 -10 -45 20 q-15 -30 -45 -15 q5 -35 -30 -45" fill="#fffaf0" stroke="#d9cdb4" stroke-width="3"/>
+  <!-- luvas -->
+  <ellipse cx="320" cy="960" rx="34" ry="44" fill="#f6efe2" stroke="#cfc3a9" stroke-width="3"/>
+  <ellipse cx="760" cy="960" rx="34" ry="44" fill="#f6efe2" stroke="#cfc3a9" stroke-width="3"/>
+  <!-- leque -->
+  <g transform="translate(320,950) rotate(-25)">
+    <path d="M0 0 L-150 -170 A230 230 0 0 1 120 -200Z" fill="#f4e6d0" stroke="#b9a07a" stroke-width="4"/>
+    <line x1="0" y1="0" x2="-150" y2="-170.0" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="-123" y2="-184.4" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="-96" y2="-195.6" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="-69" y2="-203.6" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="-42" y2="-208.4" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="-15" y2="-210.0" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="12" y2="-208.4" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="39" y2="-203.6" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="66" y2="-195.6" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="93" y2="-184.4" stroke="#c9b48e" stroke-width="3"/><line x1="0" y1="0" x2="120" y2="-170.0" stroke="#c9b48e" stroke-width="3"/>
+    <path d="M-120 -150 q60 -40 120 -45" stroke="#d36f7a" stroke-width="8" fill="none" opacity=".7"/>
+  </g>
+  <!-- gola alta de renda (cobre o pescoço) -->
+  <path d="M440 600 C460 660 480 700 540 712 C600 700 620 660 640 600 C620 640 580 650 540 652 C500 650 460 640 440 600Z" fill="#fffaf0" stroke="#d9cdb4" stroke-width="4"/>
+  <path d="M395 690 C440 650 490 640 540 660 C590 640 640 650 685 690 C640 720 600 715 540 745 C480 715 440 720 395 690Z" fill="#fffaf0" stroke="#d9cdb4" stroke-width="4"/>
+  <circle cx="410" cy="676" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="440" cy="688" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="470" cy="688" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="500" cy="700" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="530" cy="700" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="560" cy="700" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="590" cy="688" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="620" cy="688" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="650" cy="676" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/><circle cx="680" cy="676" r="9" fill="#fff" stroke="#d9cdb4" stroke-width="2"/>
+  <circle cx="540" cy="690" r="14" fill="#7a4fa0"/>
+  <!-- peruca alta empoada -->
+  <path d="M400 470 C380 380 380 300 420 230 C440 120 520 70 600 90 C700 110 720 200 700 280 C720 360 700 420 680 470 C670 400 660 340 640 320 C600 300 480 300 440 320 C420 350 410 400 400 470Z" fill="#eee5d3" stroke="#c9bb9f" stroke-width="5"/>
+  <circle cx="440" cy="250" r="40" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="500" cy="180" r="46" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="580" cy="160" r="48" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="650" cy="210" r="44" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="690" cy="290" r="36" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="400" cy="330" r="32" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="690" cy="380" r="30" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="395" cy="420" r="28" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><circle cx="690" cy="450" r="26" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/>
+  <path d="M420 560 C380 520 380 470 400 470 M660 560 C700 520 700 470 680 470" stroke="#e6dcc7" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <!-- laço e plumas -->
+  <path d="M520 150 l-70 -40 l10 70Z M560 150 l70 -40 l-10 70Z" fill="#c9962f" stroke="#8d6420" stroke-width="3"/>
+  <circle cx="540" cy="150" r="16" fill="#e2b04b"/>
+  <path d="M600 120 C650 20 760 10 800 60 C740 50 690 80 640 130Z" fill="#fff" stroke="#d6cbb4" stroke-width="3"/>
+  <path d="M620 110 C690 60 770 80 790 120 C730 100 680 110 640 140Z" fill="#faf5ea" stroke="#d6cbb4" stroke-width="3"/>
+<rect width="1080" height="1350" fill="url(#vinheta)"/></g>
+  <ellipse cx="540" cy="470" rx="128" ry="165" fill="none" stroke="#3b2414" stroke-opacity=".55" stroke-width="10"/>
+  <ellipse cx="540" cy="470" rx="135" ry="172" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
+</svg>

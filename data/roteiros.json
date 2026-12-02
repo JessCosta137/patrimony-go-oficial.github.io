@@ -1,0 +1,73 @@
+[
+ {
+  "nome": "Centro Histórico a pé",
+  "emoji": "🏛️",
+  "tempo": "≈ 3h",
+  "desc": "Do Valongo à Catedral: igrejas, casarões e o café que fez a cidade.",
+  "items": [
+   "BONDES",
+   "CASA DA FRONTARIA",
+   "IGREJA NOSSA SENHORA DO ROSÁRIO",
+   "MUSEU DO CAFÉ",
+   "TEATRO GUARANY",
+   "CATEDRAL DE SANTOS",
+   "CONJUNTO DO CARMO",
+   "ALFÂNDEGA",
+   "CASA DO TREM BÉLICO",
+   "MEMORIAL JOSÉ BONIFÁCIO"
+  ],
+  "cidade": "Santos"
+ },
+ {
+  "nome": "Orla e Cultura",
+  "emoji": "🌊",
+  "tempo": "≈ 2h de bike",
+  "desc": "Arte, fé e mar pela orla até a Ponta da Praia.",
+  "items": [
+   "ESCULTURA 100 ANOS",
+   "PINACOTECA BENEDICTO CALIXTO",
+   "BASÍLICA EMBARÉ",
+   "DECK DO PESCADOR"
+  ],
+  "cidade": "Santos"
+ },
+ {
+  "nome": "Palcos de Santos",
+  "emoji": "🎭",
+  "tempo": "≈ 1h30",
+  "desc": "Três teatros, três épocas da vida cultural da cidade.",
+  "items": [
+   "TEATRO GUARANY",
+   "TEATRO COLISEU",
+   "TEATRO MUNICIPAL BRAZ CUBAS"
+  ],
+  "cidade": "Santos"
+ },
+ {
+  "nome": "Circuito Liberdade",
+  "emoji": "🌳",
+  "tempo": "≈ 2h a pé",
+  "cidade": "Belo Horizonte",
+  "desc": "Os palácios e museus em volta da Praça da Liberdade, começando pelo Prédio Verde.",
+  "items": [
+   "PINACOTECA (PRÉDIO VERDE)",
+   "PALÁCIO DA LIBERDADE",
+   "MM GEDAU",
+   "BIBLIOTECA PÚBLICA",
+   "CASA FIAT",
+   "CASA DA FOTOGRAFIA"
+  ]
+ },
+ {
+  "nome": "Pampulha Modernista",
+  "emoji": "🏛️",
+  "tempo": "≈ 2h30",
+  "cidade": "Belo Horizonte",
+  "desc": "O conjunto modernista da orla da Lagoa da Pampulha.",
+  "items": [
+   "IGREJA SÃO FRANCISCO",
+   "MUSEU CASA",
+   "MAP"
+  ]
+ }
+]

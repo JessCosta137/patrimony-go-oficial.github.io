@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Lembrança do Século XVIII · PatrimonyGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--mag:#d81b60;--roxo:#4a148c;--rosa:#f06292;--h:'Montserrat','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',system-ui,sans-serif;background:#1a0f24;color:#fff;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#2a1438,#140a1c)}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px;font:800 18px var(--h)}
+.play{width:26px;height:26px;border-radius:7px;background:#fff;display:grid;place-items:center}
+.play::after{content:"";border-left:9px solid var(--mag);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+header .sp{flex:1}
+.ic{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:99px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer}
+.ic[aria-pressed=true]{background:#fff;color:var(--roxo)}
+main{flex:1;padding:0 16px 20px}
+.scr{display:none}.scr.on{display:block}
+h1{font:800 26px/1.15 var(--h)}
+h1 b{color:var(--rosa)}
+p.l{opacity:.85;line-height:1.55;margin-top:8px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pick button{border:3px solid transparent;border-radius:18px;overflow:hidden;background:#000;padding:0;cursor:pointer;color:#fff;text-align:left}
+.pick button.on{border-color:var(--rosa);box-shadow:0 0 0 4px rgba(240,98,146,.25)}
+.pick img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ddd}
+.pick span{display:block;padding:8px 10px;font:700 13px var(--h);background:#2a1438}
+.tabs{display:flex;gap:8px;margin-top:16px}
+.tabs button{flex:1;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:99px;padding:9px;font:700 13px var(--h);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--roxo);border-color:#fff}
+.cred{font-size:11.5px;opacity:.7;margin-top:8px;line-height:1.45}
+.warn{display:inline-block;background:#ffd54f;color:#212121;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px;margin-top:6px}
+.priv{margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;font-size:13px;line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font:800 16px var(--h);cursor:pointer;margin-top:12px}
+.btn.p{background:linear-gradient(135deg,var(--mag),var(--roxo));color:#fff}
+.btn.s{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn:disabled{opacity:.4}
+.stage{position:relative;width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#3a2a20;touch-action:none;user-select:none;margin-top:4px}
+.stage video,.stage .photo{position:absolute;left:50%;top:50%;transform-origin:center;max-width:none}
+.stage .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .hint{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:700;text-shadow:0 2px 8px #000;pointer-events:none;padding:0 30px;line-height:1.4}
+.count{position:absolute;inset:0;display:none;place-items:center;font:800 120px var(--h);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6);pointer-events:none}
+.count.on{display:grid}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.zoom{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.zoom input{flex:1;accent-color:var(--rosa)}
+.tip{font-size:12px;opacity:.7;margin-top:8px;text-align:center}
+#result{width:100%;border-radius:18px;display:block;margin-top:4px}
+.tag{margin-top:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+.msg{margin-top:10px;font-size:13px;color:#ffd54f;text-align:center;min-height:1em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><div class="play" aria-hidden="true"></div>PatrimonyGO<span class="sp"></span>
+    <button class="ic" id="voz" aria-pressed="false" onclick="toggleVoz()" aria-label="Ligar instruções por voz">🔊 Voz</button></header>
+  <main>
+    <!-- 1. escolher personagem -->
+    <section class="scr on" id="s1">
+      <a class="btn s" href="../" style="display:block;text-align:center;text-decoration:none;margin:0 0 16px">Voltar ao início</a>
+      <h1>Viaje ao <b>século XVIII</b></h1>
+      <p class="l">Você chegou ao fim do circuito! Escolha um personagem, encaixe seu rosto na pintura e leve uma lembrança da época neoclássica.</p>
+      <div class="tabs" role="tablist" aria-label="Estilo">
+        <button role="tab" data-e="real" onclick="setStyle('real')">🖼️ Pintura real</button>
+        <button role="tab" data-e="ilus" onclick="setStyle('ilus')">✏️ Ilustrado</button>
+      </div>
+      <div class="pick" id="pick" role="radiogroup" aria-label="Escolha o personagem"></div>
+      <p class="cred" id="credPick"></p>
+      <div class="priv">🔒 Sua foto fica no seu dispositivo, sem envio para IA ou armazenamento no PatrimonyGO. Você escolhe se deseja salvar ou compartilhar sua lembrança.</div>
+      <button class="btn p" onclick="toStage()">Continuar →</button>
+    </section>
+
+    <!-- 2. encaixar rosto -->
+    <section class="scr" id="s2">
+      <div class="stage" id="stage" aria-label="Pré-visualização: encaixe o rosto no espaço da pintura">
+        <video id="vid" playsinline muted autoplay style="display:none"></video>
+        <img class="photo" id="ph" alt="" style="display:none">
+        <img class="art" id="art" alt="">
+        <div class="hint" id="hint">Abra a câmera ou escolha uma foto</div>
+        <div class="count" id="count" aria-hidden="true"></div>
+        <div class="flash" id="flash"></div>
+      </div>
+      <div class="row">
+        <button class="btn s" id="camBtn" onclick="openCam()">📷 Abrir câmera</button>
+        <button class="btn s" onclick="openGallery()">🖼️ Escolher da galeria</button>
+      </div>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,image/gif" class="sr" onchange="loadFile(this)" aria-label="Escolher foto da galeria">
+      <input type="file" id="cameraFile" accept="image/*" capture="user" class="sr" onchange="loadFile(this)" aria-label="Tirar foto com a câmera do aparelho">
+      <div class="zoom"><span aria-hidden="true">➖</span><input type="range" id="zm" min="0.3" max="3" step="0.01" value="1" aria-label="Aproximar ou afastar o rosto" oninput="sc=+this.value;apply()"><span aria-hidden="true">➕</span></div>
+      <p class="tip">Arraste para posicionar o rosto. Use o controle acima para aproximar.</p>
+      <button class="btn p" id="shot" onclick="countdown()" disabled>Tirar foto</button>
+      <button class="btn s" onclick="back()">← Trocar personagem</button>
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+
+    <!-- 3. resultado -->
+    <section class="scr" id="s3">
+      <img id="result" alt="Sua foto com o personagem do século XVIII">
+      <div class="row"><button class="btn p" id="shareBtn" onclick="share()">📤 Compartilhar</button><button class="btn s" onclick="download()">⬇️ Salvar</button></div>
+      <div class="tag">Poste e marque a gente! <b>#PatrimonyGO</b><span id="handleTxt"></span><br><span style="opacity:.75">Se os botões não funcionarem, toque e segure a imagem para salvar.</span></div>
+      <button class="btn s" onclick="again()">↺ Tirar outra</button>
+      <p class="msg" id="msg2" role="status"></p>
+    </section>
+  </main>
+</div>
+<div class="sr" aria-live="assertive" id="live"></div>
+
+<script>
+/* ===== CONFIGURAÇÃO DA EXPOSIÇÃO — editar aqui ===== */
+const CONFIG = {
+  handle: '',                 // perfis para marcar, ex.: '@patrimonygo @cidaderevelada' (confirmar com a Comunicação)
+  logoParceiro: '',           // ex.: '../assets/logos/cidade-revelada.png' (enviar pela Tânia)
+  mostrarPinturas: false,     // true para exibir o estilo "Pintura real" (só com imagens em alta resolução e licença)
+  estiloInicial: 'ilus'       // 'ilus' (ilustrado) ou 'real'
+};
+const ARTS = [
+  {estilo:'real', nome:'Dama · Vigée Le Brun', src:'../assets/totem/pintura-dama-teste.png', hole:{"cx": 540, "cy": 462, "rx": 115, "ry": 152}, filtro:true,
+   credito:'Retrato atribuído a Élisabeth Vigée Le Brun, 1782. Domínio público.', teste:true},
+  {estilo:'real', nome:'Cavalheiro · estilo Batoni', src:'../assets/totem/pintura-cavalheiro-teste.png', hole:{"cx": 540, "cy": 370, "rx": 135, "ry": 167}, filtro:true,
+   credito:'Retrato no estilo de Pompeo Batoni, séc. XVIII. Domínio público.', teste:true},
+  {estilo:'ilus', nome:'Personagem 1', src:'../assets/totem/personagem1.svg', hole:{cx:540,cy:470,rx:128,ry:165}, credito:'Ilustração provisória PatrimonyGO.'},
+  {estilo:'ilus', nome:'Personagem 2', src:'../assets/totem/personagem2.svg', hole:{cx:540,cy:470,rx:128,ry:165}, credito:'Ilustração provisória PatrimonyGO.'}
+];
+const PAINT_FILTER='sepia(.28) saturate(.85) contrast(.95) brightness(.96)';
+let estilo=CONFIG.estiloInicial;
+const W=1080, H=1350;
+
+const $=s=>document.querySelector(s);
+let sel=0, mode=null, stream=null, tx=0, ty=0, sc=1, voz=false, lastBlob=null;
+
+function setStyle(e){ estilo=e; document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.e===e;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+  const list=ARTS.map((a,i)=>({a,i})).filter(o=>o.a.estilo===e);
+  $('#pick').innerHTML=list.map(({a,i})=>`<button role="radio" data-i="${i}" onclick="pick(${i})"><img src="${a.src}" alt="${a.nome}"><span>${a.nome}</span></button>`).join('');
+  pick(list[0].i); }
+if(!CONFIG.mostrarPinturas){ document.querySelector('.tabs').style.display='none'; }
+setStyle(CONFIG.mostrarPinturas?CONFIG.estiloInicial:'ilus');
+if(CONFIG.handle) $('#handleTxt').textContent=' · '+CONFIG.handle;
+
+function say(t){ $('#live').textContent=t; if(!voz) return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u);}catch(e){} }
+function toggleVoz(){ voz=!voz; $('#voz').setAttribute('aria-pressed',voz); say(voz?'Instruções por voz ligadas.':'Voz desligada.'); }
+function show(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id)); window.scrollTo(0,0); }
+function pick(i){ sel=i; document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+  $('#credPick').innerHTML=ARTS[i].credito+(ARTS[i].teste?'<br><span class="warn">TESTE · imagem em baixa resolução</span>':''); say(ARTS[i].nome+' escolhido.'); }
+function toStage(){ $('#art').src=ARTS[sel].src; show('s2'); say('Toque em abrir câmera, ou escolha uma foto.'); }
+function back(){ stopCam(); show('s1'); }
+function msg(t,id='#msg'){ $(id).textContent=t; }
+
+/* ---- fonte: câmera ou arquivo ---- */
+function openGallery(){ stopCam(); const input=$('#file'); input.removeAttribute('capture'); input.value=''; input.click(); }
+async function openCam(){
+  stopCam(); msg('');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1600}},audio:false});
+    const v=$('#vid'); v.srcObject=stream; await v.play();
+    mode='cam'; $('#ph').style.display='none'; v.style.display='block'; fit(v.videoWidth,v.videoHeight);
+    ready('Câmera aberta. Encaixe o rosto no espaço da pintura e toque em tirar foto.');
+  }catch(e){
+    msg('Não foi possível abrir a câmera aqui. Use a câmera do aparelho ou escolha uma foto da galeria.');
+    $('#cameraFile').value=''; $('#cameraFile').click();
+  }
+}
+function stopCam(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+function loadFile(inp){
+  const f=inp.files&&inp.files[0]; if(!f) return;
+  stopCam(); const url=URL.createObjectURL(f); const im=$('#ph');
+  im.onload=()=>{ mode='img'; $('#vid').style.display='none'; im.style.display='block'; fit(im.naturalWidth,im.naturalHeight); ready('Foto carregada. Arraste para encaixar o rosto e toque em tirar foto.'); };
+  im.src=url; inp.value='';
+}
+function ready(t){ $('#hint').style.display='none'; $('#shot').disabled=false; say(t); }
+
+/* ---- posicionar (arrastar / pinça / controle) ---- */
+let baseW=0, baseH=0;
+function fit(w,h){ const st=$('#stage').getBoundingClientRect(); const k=Math.max(st.width/w, st.height/h); baseW=w*k; baseH=h*k;
+  // começa menor: a foto ocupa ~55% da altura, centralizada no buraco do rosto
+  const HO=ARTS[sel].hole; sc=Math.max(.3,Math.min(1,(st.height*(HO.ry*2/1350)*1.7)/baseH)); tx=st.width*((HO.cx-540)/1080); ty=st.height*((HO.cy-675)/1350); $('#zm').value=sc; apply(); }
+function el(){ return mode==='cam'?$('#vid'):$('#ph'); }
+function apply(){ const e=el(); if(!e) return; e.style.width=baseW+'px'; e.style.height=baseH+'px';
+  e.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) scale(${sc})${mode==='cam'?' scaleX(-1)':''}`; e.style.filter=ARTS[sel].filtro?PAINT_FILTER:'none'; }
+const pts=new Map(); let pinch0=null;
+const stage=$('#stage');
+stage.addEventListener('pointerdown',e=>{ if(!mode) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(pts.size===2){ const [a,b]=[...pts.values()]; pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),sc}; } });
+stage.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; const p=pts.get(e.pointerId);
+  if(pts.size===1){ tx+=e.clientX-p.x; ty+=e.clientY-p.y; }
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&pinch0){ const [a,b]=[...pts.values()]; sc=Math.min(3,Math.max(.3,pinch0.sc*Math.hypot(a.x-b.x,a.y-b.y)/pinch0.d)); $('#zm').value=sc; }
+  apply(); });
+['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,e=>{ pts.delete(e.pointerId); if(pts.size<2) pinch0=null; }));
+stage.addEventListener('wheel',e=>{ if(!mode) return; e.preventDefault(); sc=Math.min(3,Math.max(.3,sc*(e.deltaY<0?1.05:.95))); $('#zm').value=sc; apply(); },{passive:false});
+
+/* ---- foto ---- */
+function countdown(){
+  $('#shot').disabled=true; let n=3; const c=$('#count'); c.classList.add('on');
+  const tick=()=>{ if(n===0){ c.classList.remove('on'); capture(); return; } c.textContent=n; say(String(n)); n--; setTimeout(tick,900); };
+  tick();
+}
+function loadImg(src){ return new Promise((r,j)=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=j; i.src=src; }); }
+async function capture(){
+  const fl=$('#flash'); fl.style.transition='none'; fl.style.opacity=.9; requestAnimationFrame(()=>{fl.style.transition='opacity .5s';fl.style.opacity=0;});
+  const st=$('#stage').getBoundingClientRect(), k=W/st.width;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
+  g.fillStyle='#3a2a20'; g.fillRect(0,0,W,H);
+  const src=el(); const w=baseW*sc*k, h=baseH*sc*k, cx=W/2+tx*k, cy=H/2+ty*k;
+  g.save(); if(ARTS[sel].filtro){ try{ g.filter=PAINT_FILTER; }catch(e){} } g.translate(cx,cy); if(mode==='cam') g.scale(-1,1); g.drawImage(src,-w/2,-h/2,w,h); g.restore(); g.filter='none';
+  try{ g.drawImage(await loadImg(ARTS[sel].src),0,0,W,H); }catch(e){}
+  // faixa da marca
+  const grd=g.createLinearGradient(0,H-110,0,H); grd.addColorStop(0,'rgba(20,10,28,0)'); grd.addColorStop(.35,'rgba(20,10,28,.85)'); grd.addColorStop(1,'rgba(20,10,28,.95)');
+  g.fillStyle=grd; g.fillRect(0,H-150,W,150);
+  g.fillStyle='#fff'; g.beginPath(); g.roundRect?g.roundRect(48,H-92,48,48,12):g.rect(48,H-92,48,48); g.fill();
+  g.fillStyle='#d81b60'; g.beginPath(); g.moveTo(66,H-80); g.lineTo(84,H-68); g.lineTo(66,H-56); g.closePath(); g.fill();
+  g.fillStyle='#fff'; g.font='800 40px Montserrat, Segoe UI, sans-serif'; g.textBaseline='middle'; g.fillText('PatrimonyGO',112,H-68);
+  g.font='600 30px Open Sans, Segoe UI, sans-serif'; g.textAlign='right'; g.fillStyle='rgba(255,255,255,.85)';
+  g.fillText(['Viagem ao século XVIII', CONFIG.handle||'#PatrimonyGO'].join('  ·  '),W-48,H-80);
+  g.font='400 19px Open Sans, Segoe UI, sans-serif'; g.fillStyle='rgba(255,255,255,.6)'; g.fillText(ARTS[sel].credito,W-48,H-42);
+  if(CONFIG.logoParceiro){ try{ const lg=await loadImg(CONFIG.logoParceiro); const lh=56, lw=lg.width*lh/lg.height; g.drawImage(lg,W-48-lw,H-150-lh-10,lw,lh); }catch(e){} }
+  cv.toBlob(b=>{ lastBlob=b; $('#result').src=URL.createObjectURL(b); stopCam(); show('s3'); say('Foto pronta! Toque em compartilhar ou salvar.'); $('#shot').disabled=false; },'image/jpeg',.92);
+}
+async function share(){
+  msg('','#msg2');
+  const file=new File([lastBlob],'patrimonygo-seculo-xviii.jpg',{type:'image/jpeg'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text:'Viajei ao século XVIII com o #PatrimonyGO'+(CONFIG.handle?' '+CONFIG.handle:'')}); return; }
+    throw new Error('sem share');
+  }catch(e){ if(e&&e.name==='AbortError') return; msg('Compartilhamento indisponível aqui. Use "Salvar" ou toque e segure a imagem.','#msg2'); }
+}
+function download(){
+  try{ const a=document.createElement('a'); a.href=$('#result').src; a.download='patrimonygo-seculo-xviii.jpg'; document.body.appendChild(a); a.click(); a.remove(); msg('Se o download não começar, toque e segure a imagem para salvar.','#msg2'); }
+  catch(e){ msg('Toque e segure a imagem para salvar.','#msg2'); }
+}
+function again(){ mode=null; $('#vid').style.display='none'; $('#ph').style.display='none'; $('#hint').style.display='block'; $('#shot').disabled=true; toStage(); }
+</script>
+</body>
+</html>

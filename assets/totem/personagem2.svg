@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <title>Personagem 2 — Cavalheiro do século XVIII (ilustração provisória)</title>
+  <mask id="buraco"><rect width="1080" height="1350" fill="#fff"/><ellipse cx="540" cy="470" rx="128" ry="165" fill="#000"/></mask>
+  <g mask="url(#buraco)">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c6d8"/><stop offset=".55" stop-color="#e8dcc4"/><stop offset="1" stop-color="#d9c8a3"/></linearGradient>
+    <linearGradient id="pedra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e1cf"/><stop offset=".5" stop-color="#f7f1e3"/><stop offset="1" stop-color="#d8cdb6"/></linearGradient>
+    <radialGradient id="vinheta" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2b1a10" stop-opacity=".45"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#ceu)"/>
+  <g opacity=".85">
+    <ellipse cx="160" cy="520" rx="210" ry="260" fill="#6f8a55"/>
+    <ellipse cx="90" cy="380" rx="150" ry="170" fill="#7e9a62"/>
+    <ellipse cx="250" cy="430" rx="120" ry="150" fill="#5f7a48"/>
+    <rect x="150" y="640" width="26" height="260" fill="#5a4630"/>
+  </g>
+  <g transform="translate(700,250)">
+    <polygon points="0,90 190,10 380,90" fill="url(#pedra)" stroke="#b9ab8e" stroke-width="4"/>
+    <rect x="0" y="90" width="380" height="34" fill="#efe7d6" stroke="#b9ab8e" stroke-width="3"/>
+    <rect x="18" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="10" y="124" width="52" height="16" fill="#e4dac4"/><rect x="10" y="570" width="52" height="16" fill="#e4dac4"/><rect x="88" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="80" y="124" width="52" height="16" fill="#e4dac4"/><rect x="80" y="570" width="52" height="16" fill="#e4dac4"/><rect x="158" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="150" y="124" width="52" height="16" fill="#e4dac4"/><rect x="150" y="570" width="52" height="16" fill="#e4dac4"/><rect x="228" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="220" y="124" width="52" height="16" fill="#e4dac4"/><rect x="220" y="570" width="52" height="16" fill="#e4dac4"/><rect x="298" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="290" y="124" width="52" height="16" fill="#e4dac4"/><rect x="290" y="570" width="52" height="16" fill="#e4dac4"/><rect x="368" y="124" width="36" height="460" fill="url(#pedra)" stroke="#c4b79c" stroke-width="2"/><rect x="360" y="124" width="52" height="16" fill="#e4dac4"/><rect x="360" y="570" width="52" height="16" fill="#e4dac4"/>
+    <rect x="-20" y="586" width="420" height="40" fill="#e1d6bf" stroke="#b9ab8e" stroke-width="3"/>
+  </g>
+  <rect x="0" y="1060" width="1080" height="290" fill="#cdb98f"/>
+  <path d="M0 1060 L1080 1060" stroke="#b39f74" stroke-width="6"/>
+  <!-- casaca -->
+  <path d="M260 1350 C260 1100 300 860 400 740 L680 740 C780 860 820 1100 820 1350Z" fill="#1f3a5f"/>
+  <path d="M300 1350 C300 1150 330 960 400 860 L420 1350Z M780 1350 C780 1150 750 960 680 860 L660 1350Z" fill="#17304f"/>
+  <path d="M400 740 C420 900 430 1100 420 1350 M680 740 C660 900 650 1100 660 1350" stroke="#d4a94a" stroke-width="10" fill="none"/>
+  <!-- colete -->
+  <path d="M440 740 L640 740 L640 1150 C600 1180 480 1180 440 1150Z" fill="#7a1f2b" stroke="#d4a94a" stroke-width="6"/>
+  <circle cx="540" cy="800" r="10" fill="#e8c25a" stroke="#8d6420" stroke-width="2"/><circle cx="540" cy="860" r="10" fill="#e8c25a" stroke="#8d6420" stroke-width="2"/><circle cx="540" cy="920" r="10" fill="#e8c25a" stroke="#8d6420" stroke-width="2"/><circle cx="540" cy="980" r="10" fill="#e8c25a" stroke="#8d6420" stroke-width="2"/><circle cx="540" cy="1040" r="10" fill="#e8c25a" stroke="#8d6420" stroke-width="2"/><circle cx="540" cy="1100" r="10" fill="#e8c25a" stroke="#8d6420" stroke-width="2"/>
+  <path d="M460 900 q30 -10 60 0 M560 900 q30 -10 60 0" stroke="#d4a94a" stroke-width="5" fill="none"/>
+  <!-- ombros e mangas -->
+  <path d="M400 740 C330 750 290 800 280 900 L270 1040 C300 1060 350 1060 370 1040 L400 860Z" fill="#1f3a5f" stroke="#d4a94a" stroke-width="5"/>
+  <path d="M680 740 C750 750 790 800 800 900 L810 1040 C780 1060 730 1060 710 1040 L680 860Z" fill="#1f3a5f" stroke="#d4a94a" stroke-width="5"/>
+  <rect x="262" y="1010" width="116" height="40" rx="8" fill="#7a1f2b" stroke="#d4a94a" stroke-width="4"/>
+  <rect x="702" y="1010" width="116" height="40" rx="8" fill="#7a1f2b" stroke="#d4a94a" stroke-width="4"/>
+  <path d="M268 1050 q20 40 0 60 q30 -10 45 15 q15 -25 45 -10 q-5 -35 25 -50" fill="#fffaf0" stroke="#d9cdb4" stroke-width="3"/>
+  <!-- luvas -->
+  <ellipse cx="320" cy="1135" rx="36" ry="42" fill="#f6efe2" stroke="#cfc3a9" stroke-width="3"/>
+  <ellipse cx="760" cy="1085" rx="36" ry="42" fill="#f6efe2" stroke="#cfc3a9" stroke-width="3"/>
+  <!-- tricórnio na mão -->
+  <g transform="translate(330,1120) rotate(-12)">
+    <path d="M-110 0 C-90 -70 90 -70 110 0 C60 -20 -60 -20 -110 0Z" fill="#1b1b1b"/>
+    <path d="M-120 5 C-60 30 60 30 120 5 L100 -20 C40 0 -40 0 -100 -20Z" fill="#262626" stroke="#d4a94a" stroke-width="5"/>
+  </g>
+  <!-- bengala -->
+  <line x1="760" y1="1060" x2="840" y2="1350" stroke="#3b2414" stroke-width="12"/>
+  <circle cx="755" cy="1050" r="16" fill="#e8c25a"/>
+  <!-- colarinho alto + jabô de renda (cobre o pescoço) -->
+  <path d="M450 610 C470 660 500 690 540 696 C580 690 610 660 630 610 L640 680 C610 720 470 720 440 680Z" fill="#fffaf0" stroke="#d9cdb4" stroke-width="4"/>
+  <path d="M480 700 C470 760 450 800 470 860 C500 840 520 860 540 890 C560 860 580 840 610 860 C630 800 610 760 600 700 C570 715 510 715 480 700Z" fill="#fffaf0" stroke="#d9cdb4" stroke-width="4"/>
+  <path d="M490 760 q50 20 100 0 M485 810 q55 22 110 0" stroke="#d9cdb4" stroke-width="3" fill="none"/>
+  <!-- peruca empoada com cachos laterais -->
+  <path d="M405 470 C390 360 420 270 500 250 C560 235 640 245 680 300 C700 340 690 420 675 470 C665 400 650 350 610 335 C570 320 500 320 460 340 C430 360 415 410 405 470Z" fill="#eee5d3" stroke="#c9bb9f" stroke-width="5"/>
+  <ellipse cx="395" cy="470" rx="34" ry="22" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><ellipse cx="395" cy="510" rx="34" ry="22" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><ellipse cx="395" cy="550" rx="34" ry="22" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><ellipse cx="685" cy="470" rx="34" ry="22" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><ellipse cx="685" cy="510" rx="34" ry="22" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/><ellipse cx="685" cy="550" rx="34" ry="22" fill="#f5eee0" stroke="#cbbd9f" stroke-width="3"/>
+  <!-- rabicho com laço -->
+  <path d="M690 380 C760 400 780 480 760 560" stroke="#eee5d3" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <path d="M745 470 l-30 -30 l50 0Z M745 470 l-30 30 l50 0Z" fill="#1b1b1b"/>
+<rect width="1080" height="1350" fill="url(#vinheta)"/></g>
+  <ellipse cx="540" cy="470" rx="128" ry="165" fill="none" stroke="#3b2414" stroke-opacity=".55" stroke-width="10"/>
+  <ellipse cx="540" cy="470" rx="135" ry="172" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
+</svg>
