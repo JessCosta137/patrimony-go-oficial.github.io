@@ -179,6 +179,10 @@ button{font-family:inherit}
 .badges{display:flex;gap:8px;flex-wrap:wrap}
 .badge{border:1.5px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:11px;font-weight:600;color:var(--muted)}
 .badge.on{border-style:solid;border-color:var(--mag);color:var(--mag)}
+/* voltar + marca clicável */
+.voltar{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);color:#fff;font-size:18px;font-weight:800;cursor:pointer;margin-right:8px;display:grid;place-items:center;line-height:1}
+.voltar[hidden]{display:none}
+.brandbtn{display:flex;align-items:center;gap:inherit;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
 /* cidades + destaque */
 .cities{display:flex;gap:6px;margin-top:8px}
 .cities button{border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
@@ -230,9 +234,9 @@ button{font-family:inherit}
 
   <div class="phone" id="phone">
     <div class="top">
-      <div class="brandrow"><div class="brand"><div class="play" aria-hidden="true"></div>PatrimonyGO</div>
+      <div class="brandrow"><div class="brand"><button id="btnVoltar" class="voltar" onclick="voltar()" aria-label="Voltar" hidden>←</button><button class="brandbtn" onclick="go('inicio')" aria-label="Ir para o início"><div class="play" aria-hidden="true"></div>PatrimonyGO</button></div>
         <button class="a11y" onclick="openA11y()" aria-label="Abrir opções de acessibilidade">♿ Acessibilidade</button></div>
-      <div class="cities" role="group" aria-label="Escolher cidade"><button data-c="Santos" onclick="setCity('Santos')">📍 Santos</button><button data-c="Belo Horizonte" onclick="setCity('Belo Horizonte')">📍 Belo Horizonte</button></div>
+      <div class="cities" role="group" aria-label="Escolher cidade"><button data-c="Belo Horizonte" onclick="setCity('Belo Horizonte')">📍 Belo Horizonte</button><button data-c="Santos" onclick="setCity('Santos')">📍 Santos</button></div>
       <div class="prog"><span id="progTxt">0 descobertos</span><span id="pts">⭐ 0 pts</span></div>
       <div class="bar" role="progressbar" aria-label="Progresso do álbum" id="pbar" aria-valuemin="0" aria-valuemax="100"><i id="progBar" style="width:0"></i></div>
     </div>

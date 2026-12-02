@@ -9,7 +9,7 @@ const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const title = s=>s.toLowerCase().replace(/(^|\s|\()(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Do|Da|De|Dos|Das|E|Em)\b/g,w=>w.toLowerCase());
 const store = (k,v)=>{try{ if(v===undefined) return JSON.parse(localStorage.getItem('pgo-'+k)); localStorage.setItem('pgo-'+k,JSON.stringify(v)); }catch(e){ return null; }};
 let visited = new Set(store('visited')||[]), quizDone = new Set(store('quiz')||[]), points = store('pts')||0;
-let city = store('city')||'Santos';
+let city = store('city')||'Belo Horizonte';
 const inCity = p=>p.cidade===city;
 const availC = ()=>P.filter(p=>p.ok&&inCity(p));
 let prefs = Object.assign({hc:false,big:false,voz:false,vib:true}, store('prefs')||{});
@@ -29,6 +29,7 @@ const BOX={'Santos':{lat0:-23.995,lat1:-23.925,lon0:-46.372,lon1:-46.298},'Belo 
 const geoOK = p=>{const b=BOX[p.cidade];return b&&p.lat&&p.lon&&p.lat>b.lat0&&p.lat<b.lat1&&p.lon>b.lon0&&p.lon<b.lon1;};
 const nextTarget=()=>R[rIdx].items.find(p=>!visited.has(p.id))||null;
 let realGPS=false, demoMode=false, gpsPos=null;
+if(navigator.geolocation){ $('#gpsMode').textContent='📍 Localizando…'; setTimeout(()=>{ if(!realGPS&&!demoMode) $('#gpsMode').textContent='📍 GPS simulado'; },10000); }
 const LONGE_KM=5;
 if(navigator.geolocation){ try{ navigator.geolocation.watchPosition(pos=>{ gpsPos={lat:pos.coords.latitude,lon:pos.coords.longitude}; if(!realGPS){realGPS=true;if(!demoMode)$('#gpsMode').textContent='📍 GPS real';} if(demoMode) return; me={...gpsPos}; tick(); },()=>{}, {enableHighAccuracy:true,maximumAge:5000}); }catch(e){} }
 
@@ -50,14 +51,20 @@ function openA11y(){
 
 /* ---------- nav ---------- */
 let cur='inicio';
-function go(v){
-  cur=v;
+function go(v,doHistorico){
+  const antes=cur; cur=v;
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.v===v||(v==='roteiro'&&b.dataset.v==='inicio');b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
-  $('#content').scrollTop=0; closeSheet();
+  $('#content').scrollTop=0; hideSheet();
+  if(!doHistorico && v!==antes){ const st={v}; if(history.state&&history.state.sheet) history.replaceState(st,'','#'+v); else history.pushState(st,'','#'+v); }
+  $('#btnVoltar').hidden = v==='inicio';
   if(v==='explorar') tick(); if(v==='mapa') drawMap(); if(v==='perfil') drawPerfil();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+/* botão "voltar" do celular/navegador: volta para a tela anterior do app, não sai do site */
+history.replaceState({v:'inicio'},'',location.pathname+location.search);
+window.addEventListener('popstate',e=>{ const st=e.state||{v:'inicio'}; if(st.sheet) return; hideSheet(); closeModal(); go(st.v||'inicio',true); });
+function voltar(){ if(history.state&&history.state.v&&history.state.v!=='inicio') history.back(); else go('inicio'); }
 
 function setCity(c){
   city=c; store('city',c);
@@ -77,7 +84,7 @@ function progress(){
 function drawHome(){
 $('#routes').innerHTML = cityRoutes().map(({r,i})=>`<button class="route" onclick="openRoute(${i})"><div class="img" style="background-image:url(${r.items[0].foto})"><span>${r.items.length} paradas · ${r.tempo}</span></div><div class="b"><h3><span aria-hidden="true">${r.emoji}</span> ${esc(r.nome)}</h3><p>${esc(r.desc)}</p></div></button>`).join('');
 const f=P.find(p=>p.destaque);
-$('#feat').innerHTML = f ? `<button class="feat" onclick="${f.cidade!==city?`setCity('${f.cidade}');`:''}openSheet(${f.id})"><div class="ph" style="background-image:url(${f.foto_hoje||f.foto})"></div><div class="ov"></div><div class="tx"><span class="tag2">★ DESTAQUE${f.cidade!==city?' · NOVO EM '+f.cidade.toUpperCase():''}</span><b>${esc(title(f.nome))}</b><small>${f.cidade} · inaugurado em ${esc(f.inaug)} · antes e depois, cartões-postais e curiosidades</small></div></button>` : '';
+$('#feat').innerHTML = f && f.cidade===city ? `<button class="feat" onclick="openSheet(${f.id})"><div class="ph" style="background-image:url(${f.foto_hoje||f.foto})"></div><div class="ov"></div><div class="tx"><span class="tag2">★ DESTAQUE</span><b>${esc(title(f.nome))}</b><small>${f.cidade} · inaugurado em ${esc(f.inaug)} · antes e depois, cartões-postais e curiosidades</small></div></button>` : '';
 }
 function openRoute(i){
   const r=R[i];
@@ -111,7 +118,7 @@ function tick(){
   const route=R[rIdx], tgt=nextTarget(), inR=new Set(route.items.map(p=>p.id));
   let s=`<defs><radialGradient id="rg"><stop offset="0" stop-color="#1e88e5" stop-opacity=".18"/><stop offset="1" stop-color="#1e88e5" stop-opacity="0"/></radialGradient>
   <pattern id="st" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><path d="M0 18H36M18 0V36" stroke="${prefs.hc?'#333':'#fff'}" stroke-width="7"/></pattern></defs>
-  <rect width="360" height="360" fill="${prefs.hc?'#111':'#e3efdf'}"/><rect width="360" height="360" fill="url(#st)"/>
+  ${window.RADAR_MAPA&&!prefs.hc?'':`<rect width="360" height="360" fill="${prefs.hc?'#111':'#e3efdf'}"/><rect width="360" height="360" fill="url(#st)"/>`}
   <circle cx="180" cy="180" r="170" fill="none" stroke="${prefs.hc?'#444':'#c9dcc4'}" stroke-dasharray="3 6"/>
   <circle cx="180" cy="180" r="${RADIUS*SC*3}" fill="none" stroke="${prefs.hc?'#444':'#c9dcc4'}" stroke-dasharray="3 6"/>
   <text x="352" y="20" text-anchor="end" font-size="10" font-weight="700" fill="#7a8f75">N ↑</text>`;
@@ -247,9 +254,10 @@ function openSheet(id){
     <div class="box"><h4>🎟️ Visitação</h4><p>${esc(p.func||'Consulte o local.')}</p></div>
     ${fonte?`<p class="note">Fonte: <a href="${esc(fonte[0])}" target="_blank" rel="noopener" style="color:var(--mag)">${esc(fonte[0].replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a></p>`:''}
     <div style="height:20px"></div></div>`;
-  $('#sheet').classList.add('on'); $('#sheet').scrollTop=0; slider(); setTimeout(()=>$('#sheet .close').focus(),50);
+  $('#sheet').classList.add('on'); $('#sheet').scrollTop=0; if(!(history.state&&history.state.sheet)) history.pushState({v:cur,sheet:1},'',location.hash); slider(); setTimeout(()=>$('#sheet .close').focus(),50);
 }
-function closeSheet(){ $('#sheet').classList.remove('on'); }
+function hideSheet(){ $('#sheet').classList.remove('on'); }
+function closeSheet(){ if(history.state&&history.state.sheet) history.back(); else hideSheet(); }
 function readAloud(id){ const p=P[id]; say(`${title(p.nome)}. Inaugurado em ${p.inaug||'data não informada'}. ${p.hist} ${p.curiosidades?'Você sabia? '+p.curiosidades.join(' '):''}`,true); }
 function slider(){ const t=$('#tt'); if(!t) return; const b=t.querySelector('.b'),h=t.querySelector('.h');
   const set=x=>{const r=t.getBoundingClientRect();const q=Math.min(100,Math.max(0,(x-r.left)/r.width*100));b.style.clipPath=`inset(0 0 0 ${q}%)`;h.style.left=q+'%';};

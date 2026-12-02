@@ -4,7 +4,8 @@
    - Se a biblioteca ou o mapa não carregarem (sem internet, navegador antigo), volta para o mapa ilustrativo.
    Para trocar o provedor (ex.: MapTiler), altere apenas MAPA_CONFIG.estilo. */
 const MAPA_CONFIG = {
-  estilo: 'https://tiles.openfreemap.org/styles/positron',
+  estilo: 'https://tiles.openfreemap.org/styles/liberty',        // aba Mapa: ruas coloridas, parecido com Google Maps
+  estiloRadar: 'https://tiles.openfreemap.org/styles/positron',  // fundo do radar: claro, para os pinos aparecerem bem
   // estilo: 'https://api.maptiler.com/maps/streets-v2/style.json?key=SUA_CHAVE',
   lib: 'assets/vendor/maplibre/maplibre-gl.js',
   css: 'assets/vendor/maplibre/maplibre-gl.css',
@@ -54,6 +55,7 @@ function iniciarMapa(){
     });
     ML.map = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(new BotaoOndeEstou(), 'top-right');
     const limite = setTimeout(() => { if (ML.status !== 'ready') { map.remove(); ML.map = null; usarIlustrativo('tempo esgotado'); } }, MAPA_CONFIG.tempoLimiteMs);
     map.on('load', () => {
       clearTimeout(limite); ML.status = 'ready';
@@ -131,7 +133,7 @@ function desenharMapa(enquadrar){
 
 function atualizarVoce(){
   const map = ML.map; if (!map || ML.status !== 'ready') return;
-  const ok = me && me.lat && Math.abs(me.lat - centroCidade().center[1]) < 0.5;
+  const ok = me && me.lat;
   if (!ok){ if (ML.me){ ML.me.remove(); ML.me = null; } map.getSource('raio').setData({ type: 'FeatureCollection', features: [] }); return; }
   if (!ML.me){
     const e = document.createElement('div');
@@ -141,6 +143,25 @@ function atualizarVoce(){
     ML.me.getElement().setAttribute('aria-label', 'Você está aqui');
   } else ML.me.setLngLat([me.lon, me.lat]);
   map.getSource('raio').setData({ type: 'FeatureCollection', features: [circulo(me.lon, me.lat, RADIUS)] });
+}
+
+/* Botão "📍 Onde estou": mostra você e a cidade no mesmo mapa (útil para ver a distância quando está longe) */
+class BotaoOndeEstou {
+  onAdd(map){
+    this.c = document.createElement('div'); this.c.className = 'maplibregl-ctrl maplibregl-ctrl-group';
+    this.c.innerHTML = '<button type="button" title="Onde estou" aria-label="Mostrar onde estou" style="font-size:16px">📍</button>';
+    this.c.querySelector('button').onclick = ondeEstou; return this.c;
+  }
+  onRemove(){ this.c.remove(); }
+}
+function ondeEstou(){
+  const map = ML.map; if (!map || !me || !me.lat) return;
+  atualizarVoce();
+  const c = centroCidade().center, km = dist(me, { lat: c[1], lon: c[0] }) / 1000;
+  if (km < 3){ map.flyTo({ center: [me.lon, me.lat], zoom: 16 }); $('#mapNote').textContent = 'Você está aqui. O círculo azul é o seu raio de check-in (50 m).'; return; }
+  const b = new maplibregl.LngLatBounds([me.lon, me.lat], [me.lon, me.lat]).extend(c);
+  map.fitBounds(b, { padding: 60, duration: 900 });
+  $('#mapNote').innerHTML = `Você está a <b>${Math.round(km).toLocaleString('pt-BR')} km</b> de ${esc(city)}. Toque num pino da cidade para usar “Como chegar”, ou use o modo demonstração no Explorar.`;
 }
 
 /* substitui o desenho do mapa */
@@ -165,3 +186,50 @@ function comoChegar(id){
   const url = ios ? `https://maps.apple.com/?daddr=${dest}&dirflg=w` : `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking`;
   window.open(url, '_blank', 'noopener');
 }
+
+/* ---------- Radar do Explorar com ruas reais (Fase 1b) ----------
+   O mapa fica ATRÁS do radar desenhado. Ele não recebe toques: quem manda é o radar.
+   A escala do mapa acompanha a do radar (SC px por metro), então pinos e ruas batem.
+   Se o mapa não carregar, o radar continua com o fundo desenhado de antes. */
+let RM = { status: 'idle', map: null };
+window.RADAR_MAPA = false;
+
+function zoomDoRadar(lat){
+  const svg = $('#radar'), w = (svg && svg.clientWidth) || 360;
+  const pxPorMetro = SC * w / 360;                         // pixels de tela por metro
+  return Math.log2(40075016.686 * Math.cos(lat * Math.PI / 180) * pxPorMetro / 512);
+}
+
+function iniciarRadarMapa(){
+  RM.status = 'loading';
+  const box = document.querySelector('.radar'); if (!box) return;
+  const d = document.createElement('div');
+  d.id = 'radarMapa'; d.setAttribute('aria-hidden', 'true');
+  d.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none';
+  box.insertBefore(d, box.firstChild);
+  const svg = $('#radar'); svg.style.position = 'relative'; svg.style.zIndex = '1';
+  carregarLib().then(() => {
+    const cv = document.createElement('canvas');
+    if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) throw new Error('WebGL');
+    const map = new maplibregl.Map({ container: 'radarMapa', style: MAPA_CONFIG.estiloRadar, center: [me.lon, me.lat],
+      zoom: zoomDoRadar(me.lat), interactive: false, attributionControl: { compact: true } });
+    RM.map = map;
+    const limite = setTimeout(() => { if (RM.status !== 'ready'){ map.remove(); RM.map = null; RM.status = 'fallback'; d.remove(); } }, MAPA_CONFIG.tempoLimiteMs);
+    map.on('load', () => { clearTimeout(limite); RM.status = 'ready'; window.RADAR_MAPA = true; tickOriginal(); });
+    map.on('error', () => { if (RM.status === 'loading'){ clearTimeout(limite); map.remove(); RM.map = null; RM.status = 'fallback'; d.remove(); } });
+  }).catch(() => { RM.status = 'fallback'; d.remove(); });
+}
+
+function sincronizarRadarMapa(){
+  if (RM.status !== 'ready' || !RM.map || !me || !me.lat) return;
+  RM.map.resize();
+  RM.map.jumpTo({ center: [me.lon, me.lat], zoom: zoomDoRadar(me.lat) });
+}
+
+const tickOriginal = tick;
+tick = function(){
+  tickOriginal();
+  if (cur !== 'explorar') return;
+  if (RM.status === 'idle') iniciarRadarMapa();
+  sincronizarRadarMapa();
+};
