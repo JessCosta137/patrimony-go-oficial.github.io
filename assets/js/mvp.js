@@ -28,8 +28,9 @@ const fmt=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1).replace('.',',')+' km
 const BOX={'Santos':{lat0:-23.995,lat1:-23.925,lon0:-46.372,lon1:-46.298},'Belo Horizonte':{lat0:-19.945,lat1:-19.842,lon0:-43.992,lon1:-43.922}};
 const geoOK = p=>{const b=BOX[p.cidade];return b&&p.lat&&p.lon&&p.lat>b.lat0&&p.lat<b.lat1&&p.lon>b.lon0&&p.lon<b.lon1;};
 const nextTarget=()=>R[rIdx].items.find(p=>!visited.has(p.id))||null;
-let realGPS=false;
-if(navigator.geolocation){ try{ navigator.geolocation.watchPosition(pos=>{ if(!realGPS){realGPS=true;$('#gpsMode').textContent='📍 GPS real';} me={lat:pos.coords.latitude,lon:pos.coords.longitude}; tick(); },()=>{}, {enableHighAccuracy:true,maximumAge:5000}); }catch(e){} }
+let realGPS=false, demoMode=false, gpsPos=null;
+const LONGE_KM=5;
+if(navigator.geolocation){ try{ navigator.geolocation.watchPosition(pos=>{ gpsPos={lat:pos.coords.latitude,lon:pos.coords.longitude}; if(!realGPS){realGPS=true;if(!demoMode)$('#gpsMode').textContent='📍 GPS real';} if(demoMode) return; me={...gpsPos}; tick(); },()=>{}, {enableHighAccuracy:true,maximumAge:5000}); }catch(e){} }
 
 /* ---------- a11y ---------- */
 function applyPrefs(){ $('#phone').classList.toggle('hc',prefs.hc); $('#phone').style.setProperty('--fs',prefs.big?1.25:1); }
@@ -62,7 +63,7 @@ function setCity(c){
   city=c; store('city',c);
   document.querySelectorAll('.cities button').forEach(b=>{const on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   const cr=cityRoutes(); rIdx=cr.length?cr[0].i:0; mapRoute=-1;
-  if(!realGPS){ const f=R[rIdx].items[0]; me={lat:f.lat+0.0013,lon:f.lon-0.0011}; }
+  if(!realGPS||demoMode){ const f=R[rIdx].items[0]; me={lat:f.lat+0.0013,lon:f.lon-0.0011}; }
   lastIn=new Set(); progress(); drawHome(); drawGrid(); if(cur==='mapa') drawMap(); if(cur==='explorar') tick(); if(cur==='perfil') drawPerfil();
   if(cur==='roteiro') go('inicio');
   say(`Cidade: ${c}.`);
@@ -98,7 +99,7 @@ function finishVisit(i){
     <a class="btn p" href="totem/" style="display:block;text-align:center;text-decoration:none">Criar minha lembrança</a>
     <button class="btn s" onclick="closeModal()">Continuar explorando</button>`);
 }
-function startRoute(i){ rIdx=i; if(!realGPS){ const f=R[i].items[0]; me={lat:f.lat+0.0013,lon:f.lon-0.0011}; } go('explorar'); say(`Roteiro ${R[i].nome}. Siga o radar até a primeira parada.`); }
+function startRoute(i){ rIdx=i; if(!realGPS||demoMode){ const f=R[i].items[0]; me={lat:f.lat+0.0013,lon:f.lon-0.0011}; } go('explorar'); say(`Roteiro ${R[i].nome}. Siga o radar até a primeira parada.`); }
 
 /* ---------- radar ---------- */
 const SC = 0.55; // px por metro → 360px ≈ 650 m
@@ -134,9 +135,13 @@ function tick(){
   // near card
   const near=P.filter(p=>p.ok&&inCity(p)&&geoOK(p)).map(p=>({p,d:dist(me,p)})).sort((a,b)=>a.d-b.d)[0];
   $('#nextTxt').textContent = tgt ? `Próxima: ${fmt(dist(me,tgt))} ${dirTxt(bearing(me,tgt))}` : '🏆 Roteiro completo';
-  if(near){ const {p,d}=near, ins=d<=RADIUS, v=visited.has(p.id);
+  const longe=realGPS&&!demoMode?kmDaCidade():0;
+  if(longe>LONGE_KM){ $('#near').innerHTML=`<div class="near longe" role="status"><div style="font-size:30px">🧭</div><div><b>Você está a ${Math.round(longe).toLocaleString('pt-BR')} km de ${esc(city)}</b><small>O radar funciona quando você está perto dos patrimônios. Quer conhecer o roteiro mesmo assim?</small>
+      <button class="sbtn p" style="margin-top:8px" onclick="modoDemo(true)">Explorar em modo demonstração</button></div></div>`; }
+  else if(near){ const {p,d}=near, ins=d<=RADIUS, v=visited.has(p.id);
     $('#near').innerHTML=`<div class="near ${ins&&!v?'hot':''}"><div class="t" style="background-image:url(${p.foto})"></div><div><b>${esc(title(p.nome))}</b><small>${v?'✓ já descoberto':ins?'✨ Ao seu alcance!':'a '+fmt(d)+' '+dirTxt(bearing(me,p))}</small></div>
-      <button class="sbtn ${ins&&!v?'p':''}" onclick="openSheet(${p.id})">${ins&&!v?'Check-in':'Ver'}</button></div>`; }
+      <button class="sbtn ${ins&&!v?'p':''}" onclick="openSheet(${p.id})">${ins&&!v?'Check-in':'Ver'}</button></div>`
+      + (demoMode&&realGPS?`<p class="note" style="margin-top:8px">Você está em modo demonstração. <button class="sbtn" onclick="modoDemo(false)">📍 Usar meu GPS</button></p>`:''); }
   checkProximity();
 }
 function checkProximity(){
@@ -149,6 +154,12 @@ function speakNear(){
   say('Perto de você: '+l.map(({p,d})=>`${title(p.nome)}, a ${fmt(d).replace('km','quilômetros').replace(' m',' metros')} ${dirTxt(bearing(me,p))}`).join('; ')+'.',true);
 }
 function step(dx,dy){ me={lat:me.lat+dy*0.00018,lon:me.lon+dx*0.0002}; tick(); }
+function kmDaCidade(){ const b=BOX[city]; if(!b) return 0; return dist(me,{lat:(b.lat0+b.lat1)/2,lon:(b.lon0+b.lon1)/2})/1000; }
+function modoDemo(on){
+  demoMode=on;
+  if(on){ $('#gpsMode').textContent='🎮 Modo demonstração'; recenter(); say('Modo demonstração ativado. Você está no início do roteiro.'); }
+  else { $('#gpsMode').textContent=realGPS?'📍 GPS real':'📍 GPS simulado'; if(gpsPos) me={...gpsPos}; tick(); say('Usando o seu GPS de novo.'); }
+}
 function recenter(){ const f=R[rIdx].items[0]; me={lat:f.lat+0.0013,lon:f.lon-0.0011}; tick(); }
 let walkT=null;
 function toggleWalk(){
