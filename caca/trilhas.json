@@ -1,0 +1,98 @@
+{
+  "neocolonial": {
+    "titulo": "Neocolonial",
+    "subtitulo": "Escola Estadual Pedro II",
+    "intro": "Observe o prédio com outros olhos. Em cada pista, leia o que observar, faça a foto pedida e siga para a próxima.",
+    "pistas": [
+      {
+        "nome": "Olhe para cima",
+        "observar": "Há coisas que atravessam todos os dias sobre a sua cabeça e talvez você nunca tenha percebido.",
+        "foto": "Fotografe um detalhe que você nunca havia observado antes.",
+        "fica": "Observar os detalhes, encontrar maravilhas tradicionais. São grandes pistas!"
+      },
+      {
+        "nome": "O edifício fala de outra época",
+        "observar": "Algumas formas, materiais e ornamentos funcionam como pistas do tempo em que um edifício foi construído.",
+        "foto": "Encontre e fotografe uma pista que faça este edifício parecer antigo.",
+        "fica": "Observe os detalhes ornamentais e esculturas de materiais tradicionais. São grandes pistas!"
+      },
+      {
+        "nome": "Geometrias escondidas",
+        "observar": "Arcos, linhas, ritmos, repetições e simetrias organizam a arquitetura.",
+        "foto": "Crie uma fotografia em que a geometria seja protagonista.",
+        "fica": "Observe os detalhes ornamentais e texturas de materiais tradicionais. São grandes pistas!"
+      },
+      {
+        "nome": "Pequenas preciosidades",
+        "observar": "Nem tudo que dá valor a um edifício é grande ou monumental.",
+        "foto": "Fotografe o menor detalhe que, para vocês, mereceria ser preservado.",
+        "fica": "Observe os detalhes ornamentais e texturas de materiais tradicionais. São grandes pistas!"
+      },
+      {
+        "nome": "Marcas do tempo",
+        "observar": "Um edifício histórico não permanece igual. O tempo deixa rastros?",
+        "foto": "Registre uma marca do tempo e decida: ela conta uma história ou indica necessidade de cuidado?",
+        "fica": "Observe os detalhes ornamentais e texturas de materiais tradicionais. São grandes pistas!"
+      },
+      {
+        "nome": "Passado + presente",
+        "observar": "Este prédio nasceu em outro tempo, mas continua sendo usado hoje.",
+        "foto": "Faça uma fotografia em que passado e presente apareçam juntos.",
+        "fica": "Observe os detalhes ornamentais e texturas de materiais tradicionais. São grandes pistas!"
+      },
+      {
+        "nome": "A escola são as pessoas",
+        "observar": "Patrimônio não é apenas parede, janela ou telhado. Os usos também constroem significado.",
+        "foto": "Fotografe um espaço que revele como os estudantes dão vida ao edifício.",
+        "fica": "Observe os detalhes ornamentais e texturas de materiais tradicionais. São grandes pistas!"
+      }
+    ],
+    "final": "Para finalizar sua missão, vá até o monitor para pegar a última tarefa. Ele está pronto para ajudar!"
+  },
+  "modernista": {
+    "titulo": "Modernista",
+    "subtitulo": "Arquitetura moderna brasileira",
+    "intro": "Conheça ícones da arquitetura modernista. Em cada parada, leia a ficha, faça a foto pedida e revele a dica para descobrir o próximo edifício.",
+    "pistas": [
+      {
+        "nome": "Edifício Niemeyer",
+        "local": "Belo Horizonte – MG",
+        "descricao": "Projetado por Oscar Niemeyer, é um marco da arquitetura modernista em Belo Horizonte, destacando-se pelas formas curvas e livres, pelo uso do concreto armado, grandes aberturas e pela fachada sinuosa que rompe com a rigidez dos edifícios tradicionais, criando uma relação mais fluida e escultórica com a paisagem da Praça da Liberdade.",
+        "foto": "Busquem enquadramentos do edifício que evidenciem elementos como linhas horizontais, sejam elas curvas ou não.",
+        "pergunta": "Existe uma relação de luz e sombra no edifício, marcada pelas linhas horizontais?",
+        "observarLista": ["Linhas horizontais contínuas e curvas", "Relação entre luz e sombra nas fachadas", "Integração do edifício com a paisagem da Praça da Liberdade"],
+        "dicas": ["Nem todo prédio precisa ser gigante para chamar atenção.", "Busquem um lugar onde a arquitetura parece leve e tranquila, cercada por muito verde e próxima da água.", "O prédio parece mais horizontal do que vertical."],
+        "fica": "Observe o entorno: água, natureza e linhas horizontais são pistas valiosas!"
+      },
+      {
+        "nome": "Museu de Arte da Pampulha",
+        "local": "Belo Horizonte – MG",
+        "descricao": "Projetado por Oscar Niemeyer, o Museu de Arte da Pampulha é um ícone da arquitetura modernista brasileira, reconhecido pela leveza das formas curvas, pela leveza estrutural e pela integração harmoniosa entre arquitetura, arte, espelho d'água e paisagem.",
+        "foto": "Busquem enquadramentos que evidenciem a leveza das formas (ela existe?), a integração entre arquitetura e paisagem, além do uso do concreto como elemento predominante.",
+        "observarLista": ["Leveza das formas curvas e da estrutura", "Integração entre arquitetura e paisagem", "Uso do concreto como elemento predominante"],
+        "enquadramento": ["Enquadre algum elemento que transmita leveza e movimento", "Destaque texturas e superfícies do concreto"],
+        "dicas": ["Imaginem um prédio gigante apoiado em 'pernas'.", "Procurem uma fachada cheia de linhas repetidas, como uma enorme grade.", "Olhem também para o espaço vazio no térreo — parece que o prédio está flutuando."],
+        "fica": "Observem as colunas, as sombras e o espaço livre embaixo do prédio."
+      },
+      {
+        "nome": "Palácio Capanema",
+        "local": "Rio de Janeiro – RJ",
+        "descricao": "Considerado um dos marcos da arquitetura modernista brasileira, o Palácio Capanema destaca-se pelo uso inovador dos pilotis, brises-soleil, fachada livre e integração entre arquitetura, arte e paisagismo, representando os princípios de funcionalidade, leveza e modernidade defendidos pelo movimento moderno.",
+        "foto": "Procurem identificar características similares ao Palácio Capanema. O que você enxerga no seu edifício que seja parecido com ele?",
+        "observarLista": ["Uso de pilotis", "Brises-soleil ou elementos de proteção solar", "Fachada livre e estrutura independente", "Integração entre arquitetura, arte e paisagismo", "Princípios de leveza, funcionalidade e modernidade"],
+        "enquadramento": ["Fotografe detalhes e o conjunto para mostrar soluções arquitetônicas", "Inclua elementos do entorno que evidenciem a relação com o espaço", "Aproveite a luz natural para destacar volumes, sombras e texturas", "Registre ângulos que mostrem estrutura, fachada e integração com a paisagem"],
+        "dicas": ["Esse parece uma pequena cidade dentro de um prédio.", "Tentem encontrar um conjunto enorme de janelas repetidas, com blocos altos e largos lado a lado.", "Quanto mais vocês olham, mais padrões aparecem."],
+        "fica": "Observem de longe e de perto: repetições, ritmos e simetrias são grandes pistas!"
+      },
+      {
+        "nome": "Edifício JK",
+        "local": "Belo Horizonte – MG",
+        "descricao": "O Edifício JK representa a modernidade urbana e habitacional proposta pela arquitetura modernista, destacando-se pelo uso do concreto armado, pela repetição modular das fachadas e pela criação de um grande conjunto multifuncional integrado à dinâmica da cidade.",
+        "foto": "Identifique através da fotografia a repetição modular das fachadas, o ritmo das aberturas e a racionalidade construtiva.",
+        "observarLista": ["Repetição modular das fachadas", "Ritmo das aberturas", "Racionalidade construtiva"],
+        "enquadramento": ["Busque padrões visuais de repetição e ritmo nas fachadas", "Fotografe de diferentes distâncias para destacar linhas, proporções e simetrias", "Utilize ângulos retos para valorizar a ordenação arquitetônica", "Prefira luz natural para evidenciar sombras, relevos e texturas"]
+      }
+    ],
+    "final": "Para finalizar sua missão, vá até o monitor para pegar a pergunta e responder. Ele está pronto para ajudar e registrar sua resposta!"
+  }
+}

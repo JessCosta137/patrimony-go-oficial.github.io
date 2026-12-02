@@ -1,0 +1,16 @@
+caca-inicio: https://patrimony-go-oficial.github.io/caca/
+caca-neocolonial: https://patrimony-go-oficial.github.io/caca/#neocolonial
+caca-neocolonial-pista01: https://patrimony-go-oficial.github.io/caca/#neocolonial-1
+caca-neocolonial-pista02: https://patrimony-go-oficial.github.io/caca/#neocolonial-2
+caca-neocolonial-pista03: https://patrimony-go-oficial.github.io/caca/#neocolonial-3
+caca-neocolonial-pista04: https://patrimony-go-oficial.github.io/caca/#neocolonial-4
+caca-neocolonial-pista05: https://patrimony-go-oficial.github.io/caca/#neocolonial-5
+caca-neocolonial-pista06: https://patrimony-go-oficial.github.io/caca/#neocolonial-6
+caca-neocolonial-pista07: https://patrimony-go-oficial.github.io/caca/#neocolonial-7
+caca-neocolonial-final: https://patrimony-go-oficial.github.io/caca/#neocolonial-final
+caca-modernista: https://patrimony-go-oficial.github.io/caca/#modernista
+caca-modernista-pista01: https://patrimony-go-oficial.github.io/caca/#modernista-1
+caca-modernista-pista02: https://patrimony-go-oficial.github.io/caca/#modernista-2
+caca-modernista-pista03: https://patrimony-go-oficial.github.io/caca/#modernista-3
+caca-modernista-pista04: https://patrimony-go-oficial.github.io/caca/#modernista-4
+caca-modernista-final: https://patrimony-go-oficial.github.io/caca/#modernista-final

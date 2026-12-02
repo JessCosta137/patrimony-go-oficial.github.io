@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caça ao Tesouro · PatrimonyGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--mag:#d81b60;--rosa:#f06292;--roxo:#4a148c;--roxo2:#2a1250;--bg:#fbf6fb;--card:#fff;--line:#f0dbe9;--muted:#6b6070;--h:'Montserrat','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',system-ui,sans-serif;background:var(--bg);color:#211a2b;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:480px;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff 0,#fbf3fa 60%,#f4e8f4 100%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:8px;font:800 16px var(--h);color:var(--roxo);text-decoration:none}
+.play{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--mag),var(--roxo));display:grid;place-items:center}
+.play::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.ic{border:1.5px solid var(--line);background:#fff;color:var(--roxo);border-radius:99px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer}
+.ic[aria-pressed=true]{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+.title{text-align:center;padding:4px 16px 10px}
+.title small{display:block;font:800 13px var(--h);letter-spacing:3px;color:var(--roxo)}
+.title h1{font:900 34px/1 var(--h);background:linear-gradient(90deg,var(--roxo),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+.trail{display:flex;align-items:center;gap:6px;padding:4px 18px 12px}
+.trail i{flex:1;height:6px;border-radius:9px;background:#ead6e6;transition:.3s}
+.trail i.on{background:linear-gradient(90deg,var(--mag),var(--roxo))}
+.trail i.cur{background:var(--rosa)}
+main{flex:1;padding:0 16px 24px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 8px 30px -12px rgba(74,20,140,.25);padding:18px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--roxo);color:#fff;border-radius:99px;padding:6px 14px 6px 6px;font:800 15px var(--h)}
+.badge span{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--roxo);font-size:16px}
+h2{font:800 26px/1.15 var(--h);color:var(--roxo2);margin:12px 0 2px}
+.loc{color:var(--muted);font-size:13px;font-weight:600}
+.desc{margin-top:10px;line-height:1.6;font-size:14.5px}
+.blk{background:#fdf1f7;border-radius:16px;padding:14px;margin-top:12px}
+.blk h3{display:flex;align-items:center;gap:8px;font:800 16px var(--h);color:var(--mag)}
+.blk p{margin-top:6px;line-height:1.55;font-size:15px}
+.blk p.q{font-style:italic}
+.blk ul{margin:8px 0 0 0;list-style:none}
+.blk li{position:relative;padding-left:22px;margin-top:6px;line-height:1.45;font-size:14px}
+.blk li::before{content:"✓";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--mag);color:#fff;font-size:10px;display:grid;place-items:center;font-weight:800}
+.check{display:flex;align-items:center;gap:10px;margin-top:12px;background:#fff;border:2px dashed var(--rosa);border-radius:14px;padding:12px;cursor:pointer;font-weight:700;color:var(--roxo);width:100%;font-size:14px;text-align:left}
+.check.done{border-style:solid;background:#fdf1f7}
+.check b{width:26px;height:26px;border-radius:8px;border:2px solid var(--rosa);display:grid;place-items:center;flex-shrink:0;color:#fff}
+.check.done b{background:var(--mag);border-color:var(--mag)}
+.dicas{margin-top:14px;background:linear-gradient(135deg,#f6ecff,#fde9f3);border-radius:18px;padding:14px}
+.dicas h3{font:800 16px var(--h);color:var(--roxo);display:flex;align-items:center;gap:8px}
+.dica{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.5;font-size:14.5px;animation:in .35s ease}
+.dica i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--mag);color:#fff;font:800 12px var(--h);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.fica{display:flex;gap:12px;align-items:center;background:var(--roxo2);color:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
+.fica .bulb{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.fica b{font:800 13px var(--h);display:block}
+.fica span{font-size:13px;opacity:.92;line-height:1.4}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:14px;font:800 15px var(--h);cursor:pointer;margin-top:12px;text-decoration:none}
+.btn.p{background:linear-gradient(135deg,var(--mag),var(--roxo));color:#fff}
+.btn.s{background:#fff;color:var(--roxo);border:2px solid var(--line)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.btn:disabled{opacity:.4;cursor:default}
+.home .choice{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 8px 30px -14px rgba(74,20,140,.3);border:2px solid transparent}
+.home .choice:hover{border-color:var(--rosa)}
+.home .choice small{font:800 11px var(--h);letter-spacing:2px;color:var(--mag)}
+.home .choice b{display:block;font:900 26px var(--h);color:var(--roxo2);margin-top:2px}
+.home .choice span{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+.home .choice em{display:inline-block;margin-top:10px;font-style:normal;font:700 12px var(--h);color:#fff;background:var(--roxo);border-radius:99px;padding:5px 12px}
+.final{text-align:center}
+.final .trophy{font-size:64px;margin:6px 0}
+.final h2{color:var(--mag)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.big{--s:1.18}.big .desc,.big .blk p,.big .dica,.big .blk li{font-size:calc(15px*var(--s))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <a class="brand" href="../"><span class="play" aria-hidden="true"></span>PatrimonyGO</a>
+    <div style="display:flex;gap:6px">
+      <button class="ic" id="bigBtn" aria-pressed="false" onclick="toggleBig()" aria-label="Aumentar letra">A+</button>
+      <button class="ic" id="vozBtn" aria-pressed="false" onclick="toggleVoz()" aria-label="Ouvir as pistas em voz alta">🔊 Ouvir</button>
+    </div>
+  </header>
+  <div id="view"></div>
+</div>
+<div class="sr" aria-live="polite" id="live" style="position:absolute;left:-9999px"></div>
+
+<script>
+/* Caça ao Tesouro · PatrimonyGO
+   Links:  caca/                       → escolha da trilha
+           caca/#neocolonial           → trilha do início
+           caca/#neocolonial-3         → direto na pista 3 (para QR Code por pista)
+           caca/#neocolonial-final     → última missão
+   Conteúdo em caca/trilhas.json (transcrito dos vídeos das pistas 2026/01 e 2026/02). */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pgo-caca-'+k));localStorage.setItem('pgo-caca-'+k,JSON.stringify(v));}catch(e){return null;}};
+let T={}, voz=false, big=!!store('big');
+if(big) document.body.classList.add('big'), $('#bigBtn').setAttribute('aria-pressed',true);
+
+function say(t){ $('#live').textContent=t; if(!voz) return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u);}catch(e){} }
+function toggleVoz(){ voz=!voz; $('#vozBtn').setAttribute('aria-pressed',voz); if(voz) readCurrent(); else try{speechSynthesis.cancel()}catch(e){} }
+function toggleBig(){ big=!big; document.body.classList.toggle('big',big); $('#bigBtn').setAttribute('aria-pressed',big); store('big',big); }
+
+function parse(){ const h=decodeURIComponent(location.hash.slice(1)); const m=h.match(/^([a-z]+)(?:-(\d+|final))?$/); if(!m||!T[m[1]]) return {}; return {t:m[1], p:m[2]==='final'?'final':(m[2]?+m[2]:1)}; }
+function go(t,p){ location.hash = t ? (t+(p?'-'+p:'')) : ''; }
+window.addEventListener('hashchange',render);
+
+function header(tr){ return `<div class="title"><small>CAÇA AO TESOURO</small><h1>${esc(tr.titulo.toUpperCase())}</h1></div>`; }
+function trail(tr,cur){ const n=tr.pistas.length, done=store(tr.key)||[]; return `<div class="trail" aria-label="Progresso">${tr.pistas.map((_,i)=>`<i class="${done.includes(i+1)?'on':''} ${cur===i+1?'cur':''}"></i>`).join('')}<i class="${cur==='final'?'cur':''}"></i></div>`; }
+
+function home(){
+  $('#view').innerHTML=`<div class="title" style="padding-top:14px"><small>PATRIMONYGO</small><h1>CAÇA AO<br>TESOURO</h1></div>
+  <main class="home">
+    <p style="text-align:center;line-height:1.55;color:var(--muted)">Escolha uma trilha, observe a arquitetura com outros olhos e complete as missões de foto.</p>
+    ${Object.entries(T).map(([k,tr])=>`<a class="choice" href="#${k}"><small>CAÇA AO TESOURO</small><b>${esc(tr.titulo)}</b><span>${esc(tr.subtitulo)} · ${tr.pistas.length} pistas</span><em>Começar →</em></a>`).join('')}
+    <p class="note">Suas fotos ficam no seu celular. Nada é enviado ou guardado pelo PatrimonyGO.</p>
+  </main>`;
+  say('Caça ao Tesouro. Escolha uma trilha.');
+}
+
+function pista(k,n){
+  const tr=T[k], P=tr.pistas[n-1], total=tr.pistas.length, done=store(k)||[];
+  const isMod=!!P.descricao;
+  let h=header(tr)+trail(tr,n)+`<main><div class="card">
+    <div class="badge"><span aria-hidden="true">🧭</span>${isMod?'PARADA':'PISTA'} ${String(n).padStart(2,'0')}</div>
+    <h2>${esc(P.nome)}</h2>${P.local?`<div class="loc">📍 ${esc(P.local)}</div>`:''}
+    ${P.descricao?`<p class="desc">${esc(P.descricao)}</p>`:''}
+    ${P.observar?`<div class="blk"><h3>🧭 O que observar</h3><p class="q">“${esc(P.observar)}”</p></div>`:''}
+    <div class="blk"><h3>📷 Comando da foto</h3><p>${esc(P.foto)}</p>${P.pergunta?`<p style="font-weight:700;color:var(--roxo)">☀️ ${esc(P.pergunta)}</p>`:''}</div>
+    ${P.observarLista?`<div class="blk"><h3>👀 ${isMod?'O que observar':'Destaques'}</h3><ul>${P.observarLista.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    ${P.enquadramento?`<div class="blk"><h3>🎯 Dicas de enquadramento</h3><ul>${P.enquadramento.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    <button class="check ${done.includes(n)?'done':''}" onclick="markDone('${k}',${n})" aria-pressed="${done.includes(n)}"><b>${done.includes(n)?'✓':''}</b>${done.includes(n)?'Missão de foto concluída!':'Fiz a foto desta pista'}</button>
+    ${P.dicas?`<div class="dicas" id="dicas"><h3>💡 Dica ${n+1} · para achar o próximo</h3><div id="dl"></div><button class="btn s" id="dbtn" onclick="nextDica('${k}',${n})">Revelar dica 1 de ${P.dicas.length}</button></div>`:''}
+    ${P.fica?`<div class="fica"><div class="bulb" aria-hidden="true">💡</div><div><b>FICA A DICA!</b><span>${esc(P.fica)}</span></div></div>`:''}
+  </div>
+  <div class="row">
+    <button class="btn s" onclick="go('${k}',${n>1?n-1:''})">${n>1?'← Anterior':'← Início'}</button>
+    <button class="btn p" onclick="go('${k}',${n<total?n+1:"'final'"})">${n<total?'Próxima pista →':'Última missão →'}</button>
+  </div></main>`;
+  $('#view').innerHTML=h; window.scrollTo(0,0); dIdx=0;
+  readCurrent();
+}
+let dIdx=0;
+function nextDica(k,n){
+  const P=T[k].pistas[n-1]; if(dIdx>=P.dicas.length) return;
+  const d=P.dicas[dIdx]; dIdx++;
+  $('#dl').insertAdjacentHTML('beforeend',`<div class="dica"><i>${dIdx}</i><span>${esc(d)}</span></div>`);
+  const b=$('#dbtn'); if(dIdx>=P.dicas.length){ b.textContent='Todas as dicas reveladas'; b.disabled=true; } else b.textContent=`Revelar dica ${dIdx+1} de ${P.dicas.length}`;
+  say(d);
+}
+function markDone(k,n){ const d=store(k)||[]; const i=d.indexOf(n); if(i<0) d.push(n); else d.splice(i,1); store(k,d); const y=window.scrollY; pista(k,n); window.scrollTo(0,y); if(i<0) say('Missão de foto concluída!'); }
+
+function final(k){
+  const tr=T[k], done=(store(k)||[]).length, total=tr.pistas.length;
+  $('#view').innerHTML=header(tr)+trail(tr,'final')+`<main><div class="card final">
+    <div class="badge" style="margin:0 auto"><span aria-hidden="true">❓</span>ÚLTIMA MISSÃO!</div>
+    <div class="trophy" aria-hidden="true">🏆</div>
+    <h2>Quase lá!</h2>
+    <p class="desc">${esc(tr.final)}</p>
+    <div class="blk"><h3>📷 Suas missões de foto</h3><p><b>${done}</b> de ${total} pistas concluídas.</p></div>
+    <div class="fica" style="background:linear-gradient(135deg,var(--mag),var(--roxo))"><div class="bulb" aria-hidden="true">🗝️</div><div><b>Complete esta etapa</b><span>e conclua o Caça ao Tesouro ${esc(tr.titulo)}!</span></div></div>
+  </div>
+  <a class="btn p" href="../totem/">📸 Criar minha lembrança do século XVIII</a>
+  <div class="row"><button class="btn s" onclick="go('${k}',${total})">← Voltar</button><button class="btn s" onclick="go('')">Outras trilhas</button></div>
+  </main>`;
+  window.scrollTo(0,0); confetti(); readCurrent();
+}
+function confetti(){ const c=document.createElement('div'); c.className='confetti'; const cols=['#d81b60','#f06292','#4a148c','#ffd54f'];
+  for(let i=0;i<40;i++){ const e=document.createElement('i'); e.style.left=Math.random()*100+'vw'; e.style.background=cols[i%4]; e.style.animationDelay=Math.random()*.8+'s'; c.appendChild(e);} document.body.appendChild(c); setTimeout(()=>c.remove(),3600); }
+
+function readCurrent(){ const {t,p}=parse(); if(!voz) return; if(!t) return say('Caça ao Tesouro. Escolha uma trilha.');
+  if(p==='final') return say('Última missão. '+T[t].final);
+  const P=T[t].pistas[p-1]; say(`Pista ${p}. ${P.nome}. ${P.descricao||''} ${P.observar?'O que observar: '+P.observar:''} Comando da foto: ${P.foto}`); }
+
+function render(){ const {t,p}=parse(); if(!t) return home(); T[t].key=t; if(p==='final') return final(t); if(p<1||p>T[t].pistas.length) return go(t,1); pista(t,p); }
+
+fetch('trilhas.json').then(r=>r.json()).then(d=>{T=d; render();}).catch(()=>{$('#view').innerHTML='<main><p style="padding:20px">Não foi possível carregar as pistas. Verifique a conexão e recarregue a página.</p></main>';});
+</script>
+</body>
+</html>
