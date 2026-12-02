@@ -115,6 +115,7 @@ function home(){
   <main class="home">
     <p style="text-align:center;line-height:1.55;color:var(--muted)">Escolha uma trilha, observe a arquitetura com outros olhos e complete as missões de foto.</p>
     ${Object.entries(T).map(([k,tr])=>`<a class="choice" href="#${k}"><small>CAÇA AO TESOURO</small><b>${esc(tr.titulo)}</b><span>${esc(tr.subtitulo)} · ${tr.pistas.length} pistas</span><em>Começar →</em></a>`).join('')}
+    <a class="btn s" href="../">← Voltar ao app PatrimonyGO</a>
     <p class="note">Suas fotos ficam no seu celular. Nada é enviado ou guardado pelo PatrimonyGO.</p>
   </main>`;
   say('Caça ao Tesouro. Escolha uma trilha.');
