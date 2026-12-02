@@ -271,9 +271,9 @@ button{font-family:inherit}
 
       <section class="view" id="v-mapa" aria-label="Mapa geral">
         <div class="chips" id="mapChips"></div>
-        <div class="mapwrap"><svg id="map" viewBox="0 0 360 420" role="img" aria-label="Mapa de Santos com patrimônios"></svg>
+        <div class="mapwrap"><svg id="map" viewBox="0 0 360 420" role="img" aria-label="Mapa ilustrativo com patrimônios"></svg>
           <div class="legend"><span><i style="background:var(--mag)"></i>Disponível</span><span><i style="background:#fff;border:2px solid var(--mag)"></i>Descoberto</span><span><i style="background:#bdbdbd"></i>Em breve</span><span><i style="background:#1e88e5"></i>Você</span></div></div>
-        <p class="note">Mapa ilustrativo, posicionado pelas coordenadas da planilha.</p>
+        <p class="note" id="mapNote">Carregando o mapa…</p>
       </section>
 
       <section class="view" id="v-roteiro"></section>
@@ -305,7 +305,7 @@ button{font-family:inherit}
 <script>
 /* Carrega os dados (data/*.json) e depois o app. Precisa de servidor HTTP: GitHub Pages ou "npx serve" localmente. */
 Promise.all(['data/patrimonios.json','data/roteiros.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json();})))
-  .then(([d,r])=>{window.PGO_DATA=d;window.PGO_ROUTES=r;const s=document.createElement('script');s.src='assets/js/mvp.js';document.body.appendChild(s);})
+  .then(([d,r])=>{window.PGO_DATA=d;window.PGO_ROUTES=r;const s=document.createElement('script');s.src='assets/js/mvp.js';s.onload=()=>{const m=document.createElement('script');m.src='assets/js/mapa.js';document.body.appendChild(m);};document.body.appendChild(s);})
   .catch(e=>{document.getElementById('content').innerHTML='<p style="padding:20px">Não foi possível carregar os dados ('+e.message+'). Abra pelo link publicado ou rode um servidor local (veja o README).</p>';});
 </script>
 

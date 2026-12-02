@@ -7,6 +7,8 @@
 | 19/11/2026 | Estilo ilustrado para a exposição | Preferência da coordenação; pinturas reais dependem de alta resolução e licença | Bárbara |
 | 02/12/2026 | Código centralizado em organização do GitHub do projeto | Regra da squad: contas e repositórios no e-mail oficial; link do QR precisa ser estável até março | Equipe |
 | 19/11/2026 | IA generativa (transformar foto em personagem) fica para fase futura | Exige consentimento, termo de uso, cuidado com menores e orçamento | Equipe |
+| 02/12/2026 | Mapa real com MapLibre (cópia local) + OpenFreeMap (dados OpenStreetMap) | Gratuito, sem chave nem cadastro, visual personalizável; troca para MapTiler é só mudar `MAPA_CONFIG.estilo` em `assets/js/mapa.js`. Se o mapa não carregar, o app volta ao mapa ilustrativo | Equipe |
+| 02/12/2026 | "Como chegar" abre o app de mapas do celular (Google Maps ou Apple Mapas) | Navegação a pé sem custo de API | Equipe |
 
 ## Fontes e licenças de imagens
 

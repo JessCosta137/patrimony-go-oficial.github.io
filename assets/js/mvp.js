@@ -210,6 +210,7 @@ function openSheet(id){
   $('#sheet').innerHTML=`<div class="cover" style="background-image:url(${p.foto_hoje||p.foto})" role="img" aria-label="Foto de ${esc(title(p.nome))}"><button class="close" onclick="closeSheet()" aria-label="Fechar ficha">✕</button></div>
   <div class="body">
     ${p.destaque?'<span class="tag2" style="display:inline-block;background:#ffd54f;color:#212121;font-size:10px;font-weight:800;border-radius:99px;padding:3px 9px;margin-bottom:6px">★ DESTAQUE · '+esc(p.cidade.toUpperCase())+'</span>':''}<h2>${esc(title(p.nome))}</h2><div class="addr">📍 ${esc(p.local.replace(/\s+/g,' '))}</div>
+    ${p.lat&&p.lon?`<button class="sbtn" style="margin-top:10px;width:100%" onclick="comoChegar(${id})">🧭 Como chegar</button>`:''}
     <div class="rowb"><button class="sbtn" onclick="readAloud(${id})">🔊 Ouvir</button><button class="sbtn" onclick="try{speechSynthesis.cancel()}catch(e){}">⏹ Parar</button></div>
     <div class="facts">
       <div class="fact"><small>Inauguração</small><span>${esc(p.inaug||'—')}</span></div>
