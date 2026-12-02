@@ -132,7 +132,7 @@ function tick(){
   <circle cx="180" cy="180" r="9" fill="#1e88e5" stroke="#fff" stroke-width="3"/>`;
   $('#radar').innerHTML=s;
   // near card
-  const near=P.filter(p=>p.ok&&geoOK(p)).map(p=>({p,d:dist(me,p)})).sort((a,b)=>a.d-b.d)[0];
+  const near=P.filter(p=>p.ok&&inCity(p)&&geoOK(p)).map(p=>({p,d:dist(me,p)})).sort((a,b)=>a.d-b.d)[0];
   $('#nextTxt').textContent = tgt ? `Próxima: ${fmt(dist(me,tgt))} ${dirTxt(bearing(me,tgt))}` : '🏆 Roteiro completo';
   if(near){ const {p,d}=near, ins=d<=RADIUS, v=visited.has(p.id);
     $('#near').innerHTML=`<div class="near ${ins&&!v?'hot':''}"><div class="t" style="background-image:url(${p.foto})"></div><div><b>${esc(title(p.nome))}</b><small>${v?'✓ já descoberto':ins?'✨ Ao seu alcance!':'a '+fmt(d)+' '+dirTxt(bearing(me,p))}</small></div>
@@ -145,7 +145,7 @@ function checkProximity(){
   lastIn=now;
 }
 function speakNear(){
-  const l=P.filter(p=>p.ok&&geoOK(p)).map(p=>({p,d:dist(me,p)})).sort((a,b)=>a.d-b.d).slice(0,3);
+  const l=P.filter(p=>p.ok&&inCity(p)&&geoOK(p)).map(p=>({p,d:dist(me,p)})).sort((a,b)=>a.d-b.d).slice(0,3);
   say('Perto de você: '+l.map(({p,d})=>`${title(p.nome)}, a ${fmt(d).replace('km','quilômetros').replace(' m',' metros')} ${dirTxt(bearing(me,p))}`).join('; ')+'.',true);
 }
 function step(dx,dy){ me={lat:me.lat+dy*0.00018,lon:me.lon+dx*0.0002}; tick(); }
