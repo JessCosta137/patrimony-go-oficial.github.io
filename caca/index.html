@@ -60,6 +60,22 @@ h2{font:800 26px/1.15 var(--h);color:var(--roxo2);margin:12px 0 2px}
 .btn:disabled{opacity:.4;cursor:default}
 .home .choice{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 8px 30px -14px rgba(74,20,140,.3);border:2px solid transparent}
 .home .choice:hover{border-color:var(--rosa)}
+/* introdução da exposição (tons da Cidade Revelada) */
+.expo{background:#571531;color:#ffedf4;border-radius:22px;padding:20px 18px;margin-top:6px;box-shadow:0 12px 34px -16px rgba(87,21,49,.6)}
+.expo .logos{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.expo .logos img{height:54px;width:auto}
+.expo .logos .pg{display:flex;align-items:center;gap:6px;font:800 15px var(--h);color:#fff}
+.expo .logos .pg i{width:20px;height:20px;border-radius:5px;background:#fff;display:grid;place-items:center}
+.expo .logos .pg i::after{content:"";border-left:8px solid #d81b60;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.expo .logos .sep{width:1px;height:40px;background:rgba(255,237,244,.35)}
+.expo small{display:block;text-align:center;font:800 11px var(--h);letter-spacing:2px;color:#e8a8c2}
+.expo h2{text-align:center;font:900 24px/1.15 var(--h);color:#fff;margin:4px 0 10px}
+.expo p{line-height:1.55;font-size:15px;margin-top:8px}
+.expo ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:p}
+.expo li{counter-increment:p;position:relative;padding:10px 10px 10px 48px;background:rgba(255,237,244,.08);border-radius:14px;margin-top:8px;line-height:1.45;font-size:14.5px}
+.expo li::before{content:counter(p);position:absolute;left:10px;top:9px;width:28px;height:28px;border-radius:50%;background:#e8a8c2;color:#571531;font:900 14px var(--h);display:grid;place-items:center}
+.expo .go{display:block;text-align:center;text-decoration:none;background:#e8a8c2;color:#571531;border-radius:16px;padding:15px;font:900 16px var(--h);margin-top:16px}
+.outras{margin-top:18px;text-align:center;font:800 12px var(--h);letter-spacing:1.5px;color:var(--muted)}
 .home .choice small{font:800 11px var(--h);letter-spacing:2px;color:var(--mag)}
 .home .choice b{display:block;font:900 26px var(--h);color:var(--roxo2);margin-top:2px}
 .home .choice span{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
@@ -118,15 +134,32 @@ window.addEventListener('hashchange',render);
 function header(tr){ return `<div class="title"><small>CAÇA AO TESOURO</small><h1>${esc(tr.titulo.toUpperCase())}</h1></div>`; }
 function trail(tr,cur){ const n=tr.pistas.length, done=store(tr.key)||[]; return `<div class="trail" aria-label="Progresso">${tr.pistas.map((_,i)=>`<i class="${done.includes(i+1)?'on':''} ${cur===i+1?'cur':''}"></i>`).join('')}<i class="${cur==='final'?'cur':''}"></i></div>`; }
 
+const EXPO_TRILHA='neocolonial';   // trilha usada na exposição (IEPHA-MG, dez/2026 a mar/2027)
 function home(){
+  /* Introdução da exposição "Olhares sobre o patrimônio" (Cidade Revelada). Trilha da exposição: EXPO_TRILHA. */
+  const outras=Object.entries(T).filter(([k])=>k!==EXPO_TRILHA);
   $('#view').innerHTML=`<div class="title" style="padding-top:14px"><small>PATRIMONYGO</small><h1>CAÇA AO<br>TESOURO</h1></div>
   <main class="home">
-    <p style="text-align:center;line-height:1.55;color:var(--muted)">Escolha uma trilha, observe a arquitetura com outros olhos e complete as missões de foto.</p>
-    ${Object.entries(T).map(([k,tr])=>`<a class="choice" href="#${k}"><small>CAÇA AO TESOURO</small><b>${esc(tr.titulo)}</b><span>${esc(tr.subtitulo)} · ${tr.pistas.length} pistas</span><em>Começar →</em></a>`).join('')}
+    <section class="expo" aria-labelledby="expoT">
+      <div class="logos"><span class="pg"><i aria-hidden="true"></i>PatrimonyGO</span><span class="sep" aria-hidden="true"></span><img src="../assets/logos/cidade-revelada-claro.png" alt="Cidade Revelada"></div>
+      <small>EXPOSIÇÃO OLHARES SOBRE O PATRIMÔNIO</small>
+      <h2 id="expoT">Agora é a sua vez de olhar com outros olhos</h2>
+      <p>As fotos desta exposição nasceram de uma caça ao tesouro: estudantes percorreram a Escola Estadual Pedro II seguindo pistas, observando detalhes e registrando o que quase ninguém percebe.</p>
+      <p>Você vai fazer o mesmo caminho, aqui dentro da exposição.</p>
+      <ol>
+        <li><b>Leia a pista</b> no celular: o que observar e o desafio de foto.</li>
+        <li><b>Procure na exposição</b> a fotografia que combina com a pista.</li>
+        <li><b>Registre</b> com a câmera do app. Sua foto conclui a missão.</li>
+        <li><b>No final</b>, monte seu álbum e crie sua <b>Lembrança Imperial</b> com Dom Pedro II e a imperatriz Teresa Cristina.</li>
+      </ol>
+      <a class="go" href="#${EXPO_TRILHA}">Começar a caça ${esc(T[EXPO_TRILHA].titulo)} →</a>
+    </section>
+    ${outras.length?`<div class="outras">OUTRAS TRILHAS (FORA DA EXPOSIÇÃO)</div>`:''}
+    ${outras.map(([k,tr])=>`<a class="choice" href="#${k}"><small>CAÇA AO TESOURO</small><b>${esc(tr.titulo)}</b><span>${esc(tr.subtitulo)} · ${tr.pistas.length} pistas</span><em>Começar →</em></a>`).join('')}
     <a class="btn s" href="../">← Voltar ao app PatrimonyGO</a>
     <p class="note">Suas fotos ficam no seu celular. Nada é enviado ou guardado pelo PatrimonyGO.</p>
   </main>`;
-  say('Caça ao Tesouro. Escolha uma trilha.');
+  say('Caça ao Tesouro. Exposição Olhares sobre o patrimônio. Leia a pista, procure na exposição a fotografia que combina com ela e registre com a câmera. Toque em começar.');
 }
 
 function pista(k,n){
@@ -263,7 +296,7 @@ async function apagarFotos(k){
 function confetti(){ const c=document.createElement('div'); c.className='confetti'; const cols=['#d81b60','#f06292','#4a148c','#ffd54f'];
   for(let i=0;i<40;i++){ const e=document.createElement('i'); e.style.left=Math.random()*100+'vw'; e.style.background=cols[i%4]; e.style.animationDelay=Math.random()*.8+'s'; c.appendChild(e);} document.body.appendChild(c); setTimeout(()=>c.remove(),3600); }
 
-function readCurrent(){ const {t,p}=parse(); if(!voz) return; if(!t) return say('Caça ao Tesouro. Escolha uma trilha.');
+function readCurrent(){ const {t,p}=parse(); if(!voz) return; if(!t) return say('Caça ao Tesouro. Exposição Olhares sobre o patrimônio. Toque em começar.');
   if(p==='final') return say('Última missão. '+T[t].final);
   const P=T[t].pistas[p-1]; say(`Pista ${p}. ${P.nome}. ${P.descricao||''} ${P.observar?'O que observar: '+P.observar:''} Comando da foto: ${P.foto}`); }
 
