@@ -1,12 +1,12 @@
 # PatrimonyGO — Exploração do patrimônio, Caça ao Tesouro e lembrança fotográfica
 
-Protótipo navegável do PatrimonyGO que reúne a exploração do patrimônio cultural, as trilhas do Caça ao Tesouro e a criação de uma lembrança fotográfica do século XVIII.
+Protótipo navegável do PatrimonyGO que reúne a exploração do patrimônio cultural, as trilhas do Caça ao Tesouro e a criação de uma Lembrança Imperial.
 
 | Experiência | Link |
 | --- | --- |
 | **App (MVP)** | [patrimony-go-oficial.github.io](https://patrimony-go-oficial.github.io/) |
 | **Caça ao Tesouro** | [patrimony-go-oficial.github.io/caca/](https://patrimony-go-oficial.github.io/caca/) |
-| **Lembrança do Século XVIII (totem)** | [patrimony-go-oficial.github.io/totem/](https://patrimony-go-oficial.github.io/totem/) |
+| **Lembrança Imperial (totem)** | [patrimony-go-oficial.github.io/totem/](https://patrimony-go-oficial.github.io/totem/) |
 
 > ⚠️ **Os links do totem e do Caça ao Tesouro estão impressos nos QR Codes da exposição (dezembro/2026 a março/2027).**
 > Não renomeie este repositório, não troque de organização e não desligue o GitHub Pages sem combinar com a equipe.
@@ -30,9 +30,9 @@ Em cada pista, a pessoa lê o que observar e o comando da foto, tira a foto pelo
 
 Cada pista tem um endereço próprio, para uso com QR Codes espalhados pelo espaço: `caca/#neocolonial-3`, `caca/#modernista-final`. O conteúdo fica em `caca/trilhas.json`.
 
-## Lembrança do Século XVIII
+## Lembrança Imperial
 
-A pessoa escolhe um personagem, ilustrado ou pintura de época, usa uma foto da câmera ou da galeria, ajusta o enquadramento e cria uma montagem com a marca do PatrimonyGO. As configurações da exposição (perfis para marcar, logo do parceiro, exibição das pinturas) ficam no `CONFIG`, no início do script de `totem/index.html`.
+A pessoa escolhe Dom Pedro II ou a imperatriz Teresa Cristina, usa uma foto da câmera ou da galeria, ajusta o enquadramento e cria uma montagem com a marca do PatrimonyGO. As configurações da exposição (perfis para marcar e logo do parceiro) ficam no `CONFIG`, no início do script de `totem/index.html`. As pinturas são reproduções de obras em domínio público: Pedro II por François-René Moreaux (1850), fonte Wikimedia Commons/Lacombe e Museu Imperial; Teresa Cristina por José Correia de Lima (c. 1843), acervo Museu Imperial, fonte Wikimedia Commons/Revista de História da Biblioteca Nacional. A ficha desta última obra a identifica como “retrato infiel”. Os retratos digitais escolhidos para a experiência não foram identificados como os quadros físicos da escola.
 
 ## Privacidade da foto
 
@@ -79,7 +79,7 @@ O teste no navegador de um dispositivo móvel foi realizado e aprovado por Jessi
 
 Recursos apresentados como futuros no MVP, incluindo VLibras, não devem ser considerados implementados apenas por constarem na interface. A validação com leitores de tela também permanece pendente.
 
-As pinturas de época usam, por enquanto, imagens em baixa resolução, e a fonte das fotos de algumas obras ainda precisa ser confirmada. A Pista 01 da trilha Modernista não foi localizada no Drive.
+A Pista 01 da trilha Modernista não foi localizada no Drive.
 
 ## Como contribuir
 
