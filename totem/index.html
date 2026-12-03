@@ -88,7 +88,7 @@ p.l{opacity:.85;line-height:1.55;margin-top:8px}
       <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,image/gif" class="sr" onchange="loadFile(this)" aria-label="Escolher foto da galeria">
       <input type="file" id="cameraFile" accept="image/*" capture="user" class="sr" onchange="loadFile(this)" aria-label="Tirar foto com a câmera do aparelho">
       <div class="zoom"><span aria-hidden="true">➖</span><input type="range" id="zm" min="0.3" max="3" step="0.01" value="1" aria-label="Aproximar ou afastar o rosto" oninput="sc=+this.value;apply()"><span aria-hidden="true">➕</span></div>
-      <p class="tip">Arraste para posicionar o rosto. Use o controle acima para aproximar.</p>
+      <p class="tip">Arraste e aproxime até o seu rosto <b>preencher todo o espaço</b> da pintura. Fica mais natural!</p>
       <button class="btn p" id="shot" onclick="countdown()" disabled>Tirar foto</button>
       <button class="btn s" onclick="back()">← Trocar personagem</button>
       <p class="msg" id="msg" role="status"></p>
@@ -124,7 +124,7 @@ const ARTS = [
    credito:'José Correia de Lima, c. 1843. Acervo Museu Imperial. Reprodução: Wikimedia Commons.',
    fonte:'https://commons.wikimedia.org/wiki/File:Portrait_of_D.Teresa_Cristina.jpg'}
 ];
-const PAINT_FILTER='sepia(.28) saturate(.85) contrast(.95) brightness(.96)';
+const PAINT_FILTER='sepia(.38) saturate(.8) contrast(.97) brightness(.9)';   // "envelhece" a foto para combinar com a pintura
 let estilo=CONFIG.estiloInicial;
 const W=1080, H=1350;
 
@@ -155,7 +155,7 @@ async function overlay(a){
   g.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);
   const h=a.hole;
   g.save(); g.translate(h.cx,h.cy); g.scale(h.rx,h.ry);
-  const fade=g.createRadialGradient(0,0,.68,0,0,1);
+  const fade=g.createRadialGradient(0,0,.84,0,0,1);   // borda suave curta: sem "halo" claro em volta do rosto
   fade.addColorStop(0,'rgba(0,0,0,1)'); fade.addColorStop(1,'rgba(0,0,0,0)');
   g.globalCompositeOperation='destination-out'; g.fillStyle=fade;
   g.beginPath(); g.arc(0,0,1,0,Math.PI*2); g.fill(); g.restore();
@@ -219,6 +219,41 @@ function countdown(){
   tick();
 }
 function loadImg(src){ return new Promise((r,j)=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=j; i.src=src; }); }
+/* Tom natural: aproxima as cores da foto das cores da pintura (média dentro do rosto)
+   e escurece levemente a borda do rosto com a cor da própria pintura. Tudo no celular. */
+async function pinturaDados(a){
+  if(a.dados) return a.dados;
+  const im=await loadImg(a.src), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const g=cv.getContext('2d'), s=Math.max(W/im.width,H/im.height);
+  g.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);
+  a.dados=g.getImageData(0,0,W,H).data; return a.dados;
+}
+function mediaElipse(d,h,r0,r1){
+  let R=0,G=0,B=0,n=0; const x0=Math.max(0,h.cx-h.rx*r1|0), x1=Math.min(W,h.cx+h.rx*r1|0), y0=Math.max(0,h.cy-h.ry*r1|0), y1=Math.min(H,h.cy+h.ry*r1|0);
+  for(let y=y0;y<y1;y+=3) for(let x=x0;x<x1;x+=3){ const q=((x-h.cx)/h.rx)**2+((y-h.cy)/h.ry)**2; if(q<r0*r0||q>r1*r1) continue; const i=(y*W+x)*4; R+=d[i];G+=d[i+1];B+=d[i+2];n++; }
+  return n?[R/n,G/n,B/n]:[128,128,128];
+}
+async function harmonizar(g,a){
+  const h=a.hole, pd=await pinturaDados(a);
+  const img=g.getImageData(0,0,W,H), d=img.data;
+  const alvo=mediaElipse(pd,h,0,.7), foto=mediaElipse(d,h,0,.7);
+  const ganho=[0,1,2].map(c=>Math.min(1.3,Math.max(.75,1+(alvo[c]/Math.max(foto[c],1)-1)*.6)));
+  const borda=mediaElipse(pd,h,1,1.15), lumAlvo=.3*alvo[0]+.59*alvo[1]+.11*alvo[2], teto=lumAlvo*1.3;
+  for(let i=0;i<d.length;i+=4){
+    let r=Math.min(255,d[i]*ganho[0]), gg=Math.min(255,d[i+1]*ganho[1]), bb=Math.min(255,d[i+2]*ganho[2]);
+    const p=i>>2, x=p%W, y=(p/W)|0, q=((x-h.cx)/h.rx)**2+((y-h.cy)/h.ry)**2;
+    if(q<1.1){   // fundo claro e sem cor (parede, teto) vira a cor da pintura: sem "halo"
+      const l=.3*r+.59*gg+.11*bb, mx=Math.max(r,gg,bb), sat=mx?(mx-Math.min(r,gg,bb))/mx:0;
+      const tl=l>teto?Math.min(1,(l/teto-1)*1.6):0, ts=(l>140&&sat<.16)?Math.min(1,(.16-sat)/.08)*Math.min(1,(l-140)/40):0, t=Math.max(tl,ts);
+      if(t>0){ r+=(borda[0]-r)*t; gg+=(borda[1]-gg)*t; bb+=(borda[2]-bb)*t; } }
+    d[i]=r; d[i+1]=gg; d[i+2]=bb;
+  }
+  g.putImageData(img,0,0);
+  g.save(); g.translate(h.cx,h.cy); g.scale(h.rx,h.ry);
+  const v=g.createRadialGradient(0,0,.6,0,0,1);
+  v.addColorStop(0,`rgba(${borda.map(Math.round).join(',')},0)`); v.addColorStop(1,`rgba(${borda.map(Math.round).join(',')},.65)`);
+  g.fillStyle=v; g.beginPath(); g.arc(0,0,1,0,Math.PI*2); g.fill(); g.restore();
+}
 async function capture(){
   const fl=$('#flash'); fl.style.transition='none'; fl.style.opacity=.9; requestAnimationFrame(()=>{fl.style.transition='opacity .5s';fl.style.opacity=0;});
   const st=$('#stage').getBoundingClientRect(), k=W/st.width;
@@ -226,6 +261,7 @@ async function capture(){
   g.fillStyle='#3a2a20'; g.fillRect(0,0,W,H);
   const src=el(); const w=baseW*sc*k, h=baseH*sc*k, cx=W/2+tx*k, cy=H/2+ty*k;
   g.save(); if(ARTS[sel].filtro){ try{ g.filter=PAINT_FILTER; }catch(e){} } g.translate(cx,cy); if(mode==='cam') g.scale(-1,1); g.drawImage(src,-w/2,-h/2,w,h); g.restore(); g.filter='none';
+  try{ await harmonizar(g,ARTS[sel]); }catch(e){}
   try{ g.drawImage(await loadImg(await overlay(ARTS[sel])),0,0,W,H); }catch(e){ msg('Não foi possível montar a imagem. Tente novamente.'); $('#shot').disabled=false; return; }
   // faixa da marca
   const grd=g.createLinearGradient(0,H-110,0,H); grd.addColorStop(0,'rgba(20,10,28,0)'); grd.addColorStop(.35,'rgba(20,10,28,.85)'); grd.addColorStop(1,'rgba(20,10,28,.95)');
@@ -235,8 +271,9 @@ async function capture(){
   g.fillStyle='#fff'; g.font='800 40px Montserrat, Segoe UI, sans-serif'; g.textBaseline='middle'; g.fillText('PatrimonyGO',112,H-68);
   g.font='600 30px Open Sans, Segoe UI, sans-serif'; g.textAlign='right'; g.fillStyle='rgba(255,255,255,.85)';
   g.fillText(['Lembrança Imperial', CONFIG.handle||'#PatrimonyGO'].join('  ·  '),W-48,H-80);
-  g.font='400 18px Open Sans, Segoe UI, sans-serif'; g.fillStyle='rgba(255,255,255,.8)';
-  g.fillText(ARTS[sel].credito,W-48,H-42);
+  let fs=18; g.font=`400 ${fs}px Open Sans, Segoe UI, sans-serif`;
+  while(g.measureText(ARTS[sel].credito).width>W-48-440 && fs>12){ fs--; g.font=`400 ${fs}px Open Sans, Segoe UI, sans-serif`; }   // não encostar no logo
+  g.fillStyle='rgba(255,255,255,.8)'; g.fillText(ARTS[sel].credito,W-48,H-42);
   if(CONFIG.logoParceiro){ try{ const lg=await loadImg(CONFIG.logoParceiro); const lh=56, lw=lg.width*lh/lg.height; g.drawImage(lg,W-48-lw,H-150-lh-10,lw,lh); }catch(e){} }
   cv.toBlob(b=>{ lastBlob=b; $('#result').src=URL.createObjectURL(b); stopCam(); show('s3'); say('Foto pronta! Toque em compartilhar ou salvar.'); $('#shot').disabled=false; },'image/jpeg',.92);
 }
